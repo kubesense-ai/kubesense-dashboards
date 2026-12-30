@@ -1,0 +1,837 @@
+{
+  "$schema": "../.schema/dashboard.schema.json",
+  "meta": {
+    "key": "mongodb-overview",
+    "version": 1,
+    "requires": {
+      "match": "any",
+      "conditions": [
+        {
+          "metric": "mongodb_connection_count"
+        }
+      ]
+    },
+    "tags": [
+      "mongodb",
+      "database"
+    ]
+  },
+  "name": "MongoDB Overview",
+  "description": "MongoDB server and database health, using metrics from the OpenTelemetry mongodb receiver.",
+  "preset": {
+    "gridLayout": [
+      {
+        "i": "0",
+        "x": 0,
+        "y": 0,
+        "w": 2,
+        "h": 2
+      },
+      {
+        "i": "1",
+        "x": 2,
+        "y": 0,
+        "w": 2,
+        "h": 2
+      },
+      {
+        "i": "2",
+        "x": 4,
+        "y": 0,
+        "w": 2,
+        "h": 2
+      },
+      {
+        "i": "3",
+        "x": 6,
+        "y": 0,
+        "w": 2,
+        "h": 2
+      },
+      {
+        "i": "4",
+        "x": 8,
+        "y": 0,
+        "w": 2,
+        "h": 2
+      },
+      {
+        "i": "5",
+        "x": 10,
+        "y": 0,
+        "w": 2,
+        "h": 2
+      }
+    ],
+    "panels": [
+      {
+        "name": "Operations/s",
+        "description": "",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "metrics",
+            "label": "A",
+            "selectedMetric": "",
+            "queryMode": "code",
+            "promql": "sum(rate(mongodb_operation_count_total{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}[$__time_filter]))",
+            "visible": true,
+            "filters": {},
+            "functions": [],
+            "labelOptions": {
+              "type": "auto"
+            },
+            "pagination": {
+              "page": 1,
+              "page_size": 50
+            },
+            "fieldConfig": {}
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "per_sec",
+          "valueOptions": {
+            "show": "calculate",
+            "calculation": "last"
+          }
+        }
+      },
+      {
+        "name": "Avg operation latency",
+        "description": "The receiver reports this metric in microseconds, although its name says milliseconds.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "metrics",
+            "label": "A",
+            "selectedMetric": "",
+            "queryMode": "code",
+            "promql": "sum(rate(mongodb_operation_time_milliseconds_total{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}[$__time_filter])) / sum(rate(mongodb_operation_count_total{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}[$__time_filter]))",
+            "visible": true,
+            "filters": {},
+            "functions": [],
+            "labelOptions": {
+              "type": "auto"
+            },
+            "pagination": {
+              "page": 1,
+              "page_size": 50
+            },
+            "fieldConfig": {}
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "microseconds",
+          "valueOptions": {
+            "show": "calculate",
+            "calculation": "last"
+          }
+        }
+      },
+      {
+        "name": "Cache hit ratio",
+        "description": "",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "metrics",
+            "label": "A",
+            "selectedMetric": "",
+            "queryMode": "code",
+            "promql": "sum(rate(mongodb_cache_operations_total{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",type=\"hit\"}[$__time_filter])) / sum(rate(mongodb_cache_operations_total{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}[$__time_filter]))",
+            "visible": true,
+            "filters": {},
+            "functions": [],
+            "labelOptions": {
+              "type": "auto"
+            },
+            "pagination": {
+              "page": 1,
+              "page_size": 50
+            },
+            "fieldConfig": {}
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "percentunit",
+          "valueOptions": {
+            "show": "calculate",
+            "calculation": "last"
+          }
+        }
+      },
+      {
+        "name": "Current connections",
+        "description": "",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "metrics",
+            "label": "A",
+            "selectedMetric": "",
+            "queryMode": "code",
+            "promql": "sum(max by (kubesense_cluster, instance, server_address) (mongodb_connection_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",type=\"current\"}))",
+            "visible": true,
+            "filters": {},
+            "functions": [],
+            "labelOptions": {
+              "type": "auto"
+            },
+            "pagination": {
+              "page": 1,
+              "page_size": 50
+            },
+            "fieldConfig": {}
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number",
+          "valueOptions": {
+            "show": "calculate",
+            "calculation": "last"
+          }
+        }
+      },
+      {
+        "name": "Connection utilization",
+        "description": "The busiest server when several are selected.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "metrics",
+            "label": "A",
+            "selectedMetric": "",
+            "queryMode": "code",
+            "promql": "max(max by (kubesense_cluster, instance, server_address) (mongodb_connection_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",type=\"current\"}) / (max by (kubesense_cluster, instance, server_address) (mongodb_connection_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",type=\"current\"}) + max by (kubesense_cluster, instance, server_address) (mongodb_connection_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",type=\"available\"})))",
+            "visible": true,
+            "filters": {},
+            "functions": [],
+            "labelOptions": {
+              "type": "auto"
+            },
+            "pagination": {
+              "page": 1,
+              "page_size": 50
+            },
+            "fieldConfig": {}
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "percentunit",
+          "valueOptions": {
+            "show": "calculate",
+            "calculation": "last"
+          }
+        }
+      },
+      {
+        "name": "Cursor timeouts",
+        "description": "",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "metrics",
+            "label": "A",
+            "selectedMetric": "",
+            "queryMode": "code",
+            "promql": "sum(max by (kubesense_cluster, instance, server_address) (mongodb_cursor_timeout_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}))",
+            "visible": true,
+            "filters": {},
+            "functions": [],
+            "labelOptions": {
+              "type": "auto"
+            },
+            "pagination": {
+              "page": 1,
+              "page_size": 50
+            },
+            "fieldConfig": {}
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number",
+          "valueOptions": {
+            "show": "calculate",
+            "calculation": "last"
+          }
+        }
+      }
+    ],
+    "variables": [
+      {
+        "name": "cluster",
+        "description": "",
+        "meta": {
+          "variableType": "metrics",
+          "metric": "mongodb_connection_count",
+          "fieldMeta": {
+            "field": "kubesense_cluster",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": []
+        }
+      },
+      {
+        "name": "server",
+        "description": "",
+        "meta": {
+          "variableType": "metrics",
+          "metric": "mongodb_connection_count",
+          "fieldMeta": {
+            "field": "kubesense_db_server",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filters": {
+            "kubesense_cluster": [
+              "$cluster"
+            ]
+          }
+        }
+      },
+      {
+        "name": "instance",
+        "description": "",
+        "meta": {
+          "variableType": "metrics",
+          "metric": "mongodb_connection_count",
+          "fieldMeta": {
+            "field": "server_address",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filters": {
+            "kubesense_cluster": [
+              "$cluster"
+            ],
+            "kubesense_db_server": [
+              "$server"
+            ]
+          }
+        }
+      },
+      {
+        "name": "database",
+        "description": "",
+        "meta": {
+          "variableType": "metrics",
+          "metric": "mongodb_connection_count",
+          "fieldMeta": {
+            "field": "db_namespace",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filters": {
+            "kubesense_cluster": [
+              "$cluster"
+            ],
+            "kubesense_db_server": [
+              "$server"
+            ],
+            "server_address": [
+              "$instance"
+            ]
+          }
+        }
+      }
+    ],
+    "subGrids": [
+      {
+        "id": "operations",
+        "title": "Operations",
+        "collapsed": false,
+        "panels": [
+          {
+            "name": "Operation rate by type",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "metrics",
+                "label": "A",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "sum by (operation) (rate(mongodb_operation_count_total{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}[$__rate_interval]))",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{operation}}"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "per_sec"
+            }
+          },
+          {
+            "name": "Avg latency by operation",
+            "description": "The receiver reports this metric in microseconds, although its name says milliseconds.",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "metrics",
+                "label": "A",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "sum by (operation) (rate(mongodb_operation_time_milliseconds_total{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}[$__rate_interval])) / sum by (operation) (rate(mongodb_operation_count_total{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}[$__rate_interval]))",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{operation}}"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "microseconds"
+            }
+          },
+          {
+            "name": "Network I/O",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "metrics",
+                "label": "A",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "sum(deriv(mongodb_network_io_receive_bytes{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}[$__rate_interval]))",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Received"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              },
+              {
+                "selectedMode": "metrics",
+                "label": "B",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "sum(deriv(mongodb_network_io_transmit_bytes{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}[$__rate_interval]))",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Transmitted"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes/sec"
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "1",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "2",
+            "x": 0,
+            "y": 4,
+            "w": 6,
+            "h": 4
+          }
+        ]
+      },
+      {
+        "id": "capacity",
+        "title": "Capacity",
+        "collapsed": false,
+        "panels": [
+          {
+            "name": "Connections by type",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "metrics",
+                "label": "A",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "sum by (type) (max by (kubesense_cluster, instance, server_address, type) (mongodb_connection_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}))",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{type}}"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Memory by type",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "metrics",
+                "label": "A",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "sum by (type) (max by (kubesense_cluster, instance, server_address, type) (mongodb_memory_usage_bytes{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}))",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{type}}"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes"
+            }
+          },
+          {
+            "name": "Cursors and sessions",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "metrics",
+                "label": "A",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "sum(max by (kubesense_cluster, instance, server_address) (mongodb_cursor_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}))",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Open cursors"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              },
+              {
+                "selectedMode": "metrics",
+                "label": "B",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "sum(max by (kubesense_cluster, instance, server_address) (mongodb_session_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\"}))",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Sessions"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Storage by database",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "metrics",
+                "label": "A",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "max by (kubesense_cluster, server_address, db_namespace) (mongodb_storage_size_bytes_total{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",db_namespace=\"$database\"})",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Storage"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              },
+              {
+                "selectedMode": "metrics",
+                "label": "B",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "max by (kubesense_cluster, server_address, db_namespace) (mongodb_data_size_bytes{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",db_namespace=\"$database\"})",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Data"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              },
+              {
+                "selectedMode": "metrics",
+                "label": "C",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "max by (kubesense_cluster, server_address, db_namespace) (mongodb_index_size_bytes{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",db_namespace=\"$database\"})",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Index"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes"
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "1",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "2",
+            "x": 0,
+            "y": 4,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "3",
+            "x": 6,
+            "y": 4,
+            "w": 6,
+            "h": 4
+          }
+        ]
+      },
+      {
+        "id": "per-database",
+        "title": "Per database",
+        "collapsed": false,
+        "panels": [
+          {
+            "name": "Collections, objects and indexes by database",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "metrics",
+                "label": "A",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "max by (kubesense_cluster, server_address, db_namespace) (mongodb_collection_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",db_namespace=\"$database\"})",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Collections"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              },
+              {
+                "selectedMode": "metrics",
+                "label": "B",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "max by (kubesense_cluster, server_address, db_namespace) (mongodb_object_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",db_namespace=\"$database\"})",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Objects"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              },
+              {
+                "selectedMode": "metrics",
+                "label": "C",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "max by (kubesense_cluster, server_address, db_namespace) (mongodb_index_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",db_namespace=\"$database\"})",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Indexes"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Objects by database",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "metrics",
+                "label": "A",
+                "selectedMetric": "",
+                "queryMode": "code",
+                "promql": "max by (kubesense_cluster, server_address, db_namespace) (mongodb_object_count{kubesense_cluster=\"$cluster\",kubesense_db_server=\"$server\",server_address=\"$instance\",db_namespace=\"$database\"})",
+                "visible": true,
+                "filters": {},
+                "functions": [],
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{server_address}} / {{db_namespace}}"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "fieldConfig": {}
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "1",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 4
+          }
+        ]
+      }
+    ],
+    "subGridLayout": [
+      {
+        "i": "sg-operations",
+        "x": 0,
+        "y": 2,
+        "w": 12,
+        "h": 9
+      },
+      {
+        "i": "sg-capacity",
+        "x": 0,
+        "y": 11,
+        "w": 12,
+        "h": 9
+      },
+      {
+        "i": "sg-per-database",
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 5
+      }
+    ]
+  }
+}
