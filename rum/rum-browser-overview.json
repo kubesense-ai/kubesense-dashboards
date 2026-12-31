@@ -36,8 +36,9 @@
           "value": [],
           "rumEventType": "view",
           "rumApplicationType": "browser",
-          "filterMode": "MFD",
-          "filters": {}
+          "filterMode": "KQL",
+          "filters": {},
+          "kqlVersion": 1
         }
       },
       {
@@ -54,12 +55,13 @@
           "value": [],
           "rumEventType": "view",
           "rumApplicationType": "browser",
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "application_id": [
-              "$app"
+            "kql": [
+              "application_id:$app"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -76,15 +78,13 @@
           "value": [],
           "rumEventType": "view",
           "rumApplicationType": "browser",
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "application_id": [
-              "$app"
-            ],
-            "env": [
-              "$env"
+            "kql": [
+              "application_id:$app env:$env"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -101,18 +101,13 @@
           "value": [],
           "rumEventType": "view",
           "rumApplicationType": "browser",
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "application_id": [
-              "$app"
-            ],
-            "env": [
-              "$env"
-            ],
-            "version": [
-              "$version"
+            "kql": [
+              "application_id:$app env:$env version:$version"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -129,21 +124,13 @@
           "value": [],
           "rumEventType": "view",
           "rumApplicationType": "browser",
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "application_id": [
-              "$app"
-            ],
-            "env": [
-              "$env"
-            ],
-            "version": [
-              "$version"
-            ],
-            "view_name": [
-              "$page"
+            "kql": [
+              "application_id:$app env:$env version:$version view_name:$page"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -160,21 +147,13 @@
           "value": [],
           "rumEventType": "view",
           "rumApplicationType": "browser",
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "application_id": [
-              "$app"
-            ],
-            "env": [
-              "$env"
-            ],
-            "version": [
-              "$version"
-            ],
-            "view_name": [
-              "$page"
+            "kql": [
+              "application_id:$app env:$env version:$version view_name:$page"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       }
     ],
@@ -184,12 +163,13 @@
       {
         "name": "Deployments",
         "color": "purple",
-        "filterMode": "MFD",
+        "filterMode": "KQL",
         "filters": {
-          "type": [
-            "deployment"
+          "kql": [
+            "type:deployment"
           ]
-        }
+        },
+        "kqlVersion": 1
       }
     ],
     "tabs": [
@@ -219,28 +199,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -272,28 +238,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -318,28 +270,14 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -371,28 +309,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -417,29 +341,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -451,14 +361,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "error_count > 0 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "$$app $$env $$version $$page $$country $$browser error_count>0"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -526,28 +437,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -571,32 +468,18 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "labelOptions": {
                   "type": "custom",
                   "format": "Page views"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -615,32 +498,18 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "labelOptions": {
                   "type": "custom",
                   "format": "Sessions"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -669,32 +538,18 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "labelOptions": {
                   "type": "custom",
                   "format": "p50"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -713,32 +568,18 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "labelOptions": {
                   "type": "custom",
                   "format": "p75"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -757,32 +598,18 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "labelOptions": {
                   "type": "custom",
                   "format": "p95"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -817,25 +644,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -854,7 +666,8 @@
                   "type": "custom",
                   "format": "{{error_source}}"
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -883,25 +696,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -916,7 +714,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1025,28 +824,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1104,28 +889,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1183,28 +954,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1263,28 +1020,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1342,28 +1085,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1421,25 +1150,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "labelOptions": {
@@ -1452,7 +1166,8 @@
                     "color": "#5b8ff9"
                   }
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1504,25 +1219,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "labelOptions": {
@@ -1535,7 +1235,8 @@
                     "color": "#5b8ff9"
                   }
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1587,25 +1288,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "labelOptions": {
@@ -1618,7 +1304,8 @@
                     "color": "#5b8ff9"
                   }
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1664,10 +1351,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "lcp_ms > 0 AND lcp_ms <= 2500 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "lcp_ms<=2500 $$app $$env $$version $$page $$country $$browser lcp_ms>0"
                   ]
                 },
                 "labelOptions": {
@@ -1680,7 +1367,8 @@
                     "color": "#56a64b"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -1692,10 +1380,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "lcp_ms > 2500 AND lcp_ms <= 4000 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "lcp_ms<=4000 $$app $$env $$version $$page $$country $$browser lcp_ms>2500"
                   ]
                 },
                 "labelOptions": {
@@ -1708,7 +1396,8 @@
                     "color": "#ef843c"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -1720,10 +1409,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "lcp_ms > 4000 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "$$app $$env $$version $$page $$country $$browser lcp_ms>4000"
                   ]
                 },
                 "labelOptions": {
@@ -1736,7 +1425,8 @@
                     "color": "#e24d42"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1759,10 +1449,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "inp_ms > 0 AND inp_ms <= 200 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "inp_ms<=200 $$app $$env $$version $$page $$country $$browser inp_ms>0"
                   ]
                 },
                 "labelOptions": {
@@ -1775,7 +1465,8 @@
                     "color": "#56a64b"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -1787,10 +1478,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "inp_ms > 200 AND inp_ms <= 500 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "inp_ms<=500 $$app $$env $$version $$page $$country $$browser inp_ms>200"
                   ]
                 },
                 "labelOptions": {
@@ -1803,7 +1494,8 @@
                     "color": "#ef843c"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -1815,10 +1507,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "inp_ms > 500 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "$$app $$env $$version $$page $$country $$browser inp_ms>500"
                   ]
                 },
                 "labelOptions": {
@@ -1831,7 +1523,8 @@
                     "color": "#e24d42"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1854,10 +1547,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "cls >= 0 AND cls <= 0.1 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "cls<=0.1 $$app $$env $$version $$page $$country $$browser cls>=0"
                   ]
                 },
                 "labelOptions": {
@@ -1870,7 +1563,8 @@
                     "color": "#56a64b"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -1882,10 +1576,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "cls > 0.1 AND cls <= 0.25 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "cls<=0.25 $$app $$env $$version $$page $$country $$browser cls>0.1"
                   ]
                 },
                 "labelOptions": {
@@ -1898,7 +1592,8 @@
                     "color": "#ef843c"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -1910,10 +1605,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "cls > 0.25 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "$$app $$env $$version $$page $$country $$browser cls>0.25"
                   ]
                 },
                 "labelOptions": {
@@ -1926,7 +1621,8 @@
                     "color": "#e24d42"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1955,25 +1651,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -1995,7 +1676,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -2020,25 +1702,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2057,7 +1724,8 @@
                   "type": "custom",
                   "format": "LCP"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -2082,25 +1750,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2119,7 +1772,8 @@
                   "type": "custom",
                   "format": "INP"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -2144,25 +1798,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2184,7 +1823,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -2209,25 +1849,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2246,7 +1871,8 @@
                   "type": "custom",
                   "format": "FCP"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -2271,25 +1897,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2308,7 +1919,8 @@
                   "type": "custom",
                   "format": "TTFB"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2530,25 +2142,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2570,7 +2167,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -2595,25 +2193,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2635,7 +2218,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -2660,25 +2244,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2697,7 +2266,8 @@
                   "type": "custom",
                   "format": "Loading time p75"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -2722,25 +2292,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2759,7 +2314,8 @@
                   "type": "custom",
                   "format": "Average time on page"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -2784,25 +2340,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2824,7 +2365,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2870,25 +2412,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2907,7 +2434,8 @@
                   "type": "custom",
                   "format": "{{view_name}}"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2942,25 +2470,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -2975,7 +2488,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {}
@@ -3001,25 +2515,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -3034,7 +2533,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "pie"
+                "chart_type": "pie",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3062,25 +2562,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -3095,7 +2580,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3169,28 +2655,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3222,28 +2694,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3268,29 +2726,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -3302,14 +2746,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "error_count > 0 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "$$app $$env $$version $$page $$country $$browser error_count>0"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -3383,25 +2828,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -3420,7 +2850,8 @@
                   "type": "custom",
                   "format": "{{error_type}}"
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3456,25 +2887,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -3489,7 +2905,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3529,25 +2946,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -3569,7 +2971,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -3599,25 +3002,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -3639,7 +3027,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3692,25 +3081,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -3725,7 +3099,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3765,25 +3140,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -3802,7 +3162,8 @@
                   "type": "custom",
                   "format": "{{browser_name}} / {{browser_version}}"
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3865,25 +3226,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -3894,7 +3240,8 @@
                   },
                   "sortOrder": "DESC"
                 },
-                "chart_type": "list"
+                "chart_type": "list",
+                "kqlVersion": 1
               }
             ],
             "config": {}
@@ -3992,30 +3339,10 @@
                     "aggregation": {
                       "function": "row_count"
                     },
-                    "filterMode": "MFD",
+                    "filterMode": "KQL",
                     "filters": {
-                      "application_id": [
-                        "$app"
-                      ],
-                      "env": [
-                        "$env"
-                      ],
-                      "version": [
-                        "$version"
-                      ],
-                      "view_name": [
-                        "$page"
-                      ],
-                      "country": [
-                        "$country"
-                      ],
-                      "browser_name": [
-                        "$browser"
-                      ],
-                      "frustration_type": [
-                        "rage_click",
-                        "dead_click",
-                        "error_click"
+                      "kql": [
+                        "application_id:$app browser_name:$browser country:$country env:$env frustration_type:(rage_click OR dead_click OR error_click) version:$version view_name:$page"
                       ]
                     },
                     "sorting": {
@@ -4034,7 +3361,8 @@
                       "type": "custom",
                       "format": "{{frustration_type}}"
                     },
-                    "chart_type": "bar"
+                    "chart_type": "bar",
+                    "kqlVersion": 1
                   }
                 ],
                 "config": {
@@ -4073,30 +3401,10 @@
                     "aggregation": {
                       "function": "row_count"
                     },
-                    "filterMode": "MFD",
+                    "filterMode": "KQL",
                     "filters": {
-                      "application_id": [
-                        "$app"
-                      ],
-                      "env": [
-                        "$env"
-                      ],
-                      "version": [
-                        "$version"
-                      ],
-                      "view_name": [
-                        "$page"
-                      ],
-                      "country": [
-                        "$country"
-                      ],
-                      "browser_name": [
-                        "$browser"
-                      ],
-                      "frustration_type": [
-                        "rage_click",
-                        "dead_click",
-                        "error_click"
+                      "kql": [
+                        "application_id:$app browser_name:$browser country:$country env:$env frustration_type:(rage_click OR dead_click OR error_click) version:$version view_name:$page"
                       ]
                     },
                     "sorting": {
@@ -4118,7 +3426,8 @@
                     "fieldConfig": {
                       "unit": "number"
                     },
-                    "chart_type": "table"
+                    "chart_type": "table",
+                    "kqlVersion": 1
                   }
                 ],
                 "config": {
@@ -4200,32 +3509,14 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
-                  ],
-                  "resource_type": [
-                    "fetch",
-                    "xhr"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env resource_type:(fetch OR xhr) version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -4250,33 +3541,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
-                  ],
-                  "resource_type": [
-                    "fetch",
-                    "xhr"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env resource_type:(fetch OR xhr) version:$version view_name:$page"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -4288,14 +3561,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "resource_type IN (\"fetch\", \"xhr\") AND status_code >= 400 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "status_code>=400 $$app $$env $$version $$page $$country $$browser resource_type:(fetch OR xhr)"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -4363,32 +3637,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
-                  ],
-                  "resource_type": [
-                    "fetch",
-                    "xhr"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env resource_type:(fetch OR xhr) version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -4419,28 +3675,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -4471,25 +3713,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -4508,7 +3735,8 @@
                   "type": "custom",
                   "format": "{{resource_type}}"
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -4544,25 +3772,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -4581,7 +3794,8 @@
                   "type": "custom",
                   "format": "{{resource_type}}"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {}
@@ -4617,29 +3831,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
-                  ],
-                  "resource_type": [
-                    "fetch",
-                    "xhr"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env resource_type:(fetch OR xhr) version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -4661,7 +3856,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -4689,10 +3885,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "resource_type IN (\"fetch\", \"xhr\") AND status_code >= 400 AND $$app AND $$env AND $$version AND $$page AND $$country AND $$browser"
+                  "kql": [
+                    "status_code>=400 $$app $$env $$version $$page $$country $$browser resource_type:(fetch OR xhr)"
                   ]
                 },
                 "sorting": {
@@ -4708,7 +3904,8 @@
                   "page_size": 500
                 },
                 "visible": false,
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -4767,29 +3964,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
-                  ],
-                  "resource_type": [
-                    "fetch",
-                    "xhr"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env resource_type:(fetch OR xhr) version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -4808,7 +3986,8 @@
                   "type": "custom",
                   "format": "p75"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -4881,25 +4060,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -4914,7 +4078,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -4949,25 +4114,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -4982,7 +4132,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {}
@@ -5088,25 +4239,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -5125,7 +4261,8 @@
                   "type": "custom",
                   "format": "Sessions"
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -5160,25 +4297,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -5193,7 +4315,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "pie"
+                "chart_type": "pie",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -5228,25 +4351,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -5261,7 +4369,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -5296,25 +4405,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -5329,7 +4423,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "pie"
+                "chart_type": "pie",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -5364,25 +4459,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -5397,7 +4477,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "pie"
+                "chart_type": "pie",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -5437,25 +4518,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -5477,7 +4543,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -5507,25 +4574,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -5544,7 +4596,8 @@
                   "type": "custom",
                   "format": "Loading time p75"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -5601,25 +4654,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -5641,7 +4679,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -5671,25 +4710,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -5708,7 +4732,8 @@
                   "type": "custom",
                   "format": "Loading time p75"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "rum",
@@ -5738,25 +4763,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "application_id": [
-                    "$app"
-                  ],
-                  "env": [
-                    "$env"
-                  ],
-                  "version": [
-                    "$version"
-                  ],
-                  "view_name": [
-                    "$page"
-                  ],
-                  "country": [
-                    "$country"
-                  ],
-                  "browser_name": [
-                    "$browser"
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
                   ]
                 },
                 "sorting": {
@@ -5778,7 +4788,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {

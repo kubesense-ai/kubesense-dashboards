@@ -2,7 +2,7 @@
   "$schema": "../.schema/dashboard.schema.json",
   "meta": {
     "key": "synthetics-browser-test-performance",
-    "version": 4,
+    "version": 5,
     "requires": {
       "match": "any",
       "conditions": [
@@ -156,30 +156,13 @@
               "function": "row_count"
             },
             "chart_type": "stat",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "BROWSER"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -236,33 +219,13 @@
               "function": "row_count"
             },
             "chart_type": "stat",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "BROWSER"
-              ],
-              "status": [
-                "failure"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor status:failure @run_type:$run_type"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -435,30 +398,13 @@
               ]
             },
             "chart_type": "timeseries",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "BROWSER"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -492,30 +438,13 @@
               ]
             },
             "chart_type": "timeseries",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "BROWSER"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -542,31 +471,10 @@
               "function": "row_count"
             },
             "chart_type": "topList",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "BROWSER"
-              ],
-              "status": [
-                "failure"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor status:failure @run_type:$run_type"
               ]
             },
             "sorting": {
@@ -576,7 +484,8 @@
                 "is_attribute": false
               },
               "sortOrder": "DESC"
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -638,28 +547,10 @@
               ]
             },
             "chart_type": "topList",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "BROWSER"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
               ]
             },
             "sorting": {
@@ -669,7 +560,8 @@
                 "is_attribute": false
               },
               "sortOrder": "DESC"
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -772,33 +664,13 @@
               "function": "row_count"
             },
             "chart_type": "list",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "BROWSER"
-              ],
-              "status": [
-                "failure"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor status:failure @run_type:$run_type"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -832,30 +704,13 @@
               ]
             },
             "chart_type": "timeseries",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "BROWSER"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -1041,30 +896,13 @@
                   ]
                 },
                 "chart_type": "stat",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "BROWSER"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1113,30 +951,13 @@
                   ]
                 },
                 "chart_type": "stat",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "BROWSER"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1185,30 +1006,13 @@
                   ]
                 },
                 "chart_type": "stat",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "BROWSER"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1257,30 +1061,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "BROWSER"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1308,30 +1095,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "BROWSER"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1365,28 +1135,10 @@
                   ]
                 },
                 "chart_type": "topList",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "BROWSER"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:BROWSER labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
                 },
                 "sorting": {
@@ -1396,7 +1148,8 @@
                     "is_attribute": false
                   },
                   "sortOrder": "DESC"
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {

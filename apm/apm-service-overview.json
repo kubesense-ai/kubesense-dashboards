@@ -26,8 +26,9 @@
           },
           "selectType": "multiple",
           "value": [],
-          "filterMode": "MFD",
-          "filters": {}
+          "filterMode": "KQL",
+          "filters": {},
+          "kqlVersion": 1
         }
       },
       {
@@ -42,12 +43,13 @@
           },
           "selectType": "multiple",
           "value": [],
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "cluster": [
-              "$domain"
+            "kql": [
+              "domain:$domain"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -62,15 +64,13 @@
           },
           "selectType": "multiple",
           "value": [],
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "cluster": [
-              "$domain"
-            ],
-            "namespace": [
-              "$namespace"
+            "kql": [
+              "domain:$domain namespace:$namespace"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -85,21 +85,13 @@
           },
           "selectType": "multiple",
           "value": [],
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "kind": [
-              "server"
-            ],
-            "cluster": [
-              "$domain"
-            ],
-            "namespace": [
-              "$namespace"
-            ],
-            "workload": [
-              "$workload"
+            "kql": [
+              "domain:$domain role:server namespace:$namespace workload:$workload"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -114,24 +106,13 @@
           },
           "selectType": "multiple",
           "value": [],
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "kind": [
-              "server"
-            ],
-            "cluster": [
-              "$domain"
-            ],
-            "namespace": [
-              "$namespace"
-            ],
-            "workload": [
-              "$workload"
-            ],
-            "protocol_type": [
-              "$protocol"
+            "kql": [
+              "domain:$domain role:server namespace:$namespace protocol:$protocol workload:$workload"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       }
     ],
@@ -141,12 +122,13 @@
       {
         "name": "Deployments",
         "color": "purple",
-        "filterMode": "MFD",
+        "filterMode": "KQL",
         "filters": {
-          "type": [
-            "deployment"
+          "kql": [
+            "type:deployment"
           ]
-        }
+        },
+        "kqlVersion": 1
       }
     ],
     "tabs": [
@@ -167,29 +149,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -221,29 +189,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -253,32 +207,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -344,28 +281,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -394,28 +317,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -444,28 +353,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -487,14 +382,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "kind = \"server\" AND duration_ms <= 500 AND $$domain AND $$namespace AND $$workload AND $$protocol AND $$endpoint"
+                  "kql": [
+                    "duration_ms<=500 $$domain $$namespace $$workload $$protocol $$endpoint role:server"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -504,14 +400,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "ADVANCED_QUERY",
+                "filterMode": "KQL",
                 "filters": {
-                  "advanced_query": [
-                    "kind = \"server\" AND duration_ms > 500 AND duration_ms <= 2000 AND $$domain AND $$namespace AND $$workload AND $$protocol AND $$endpoint"
+                  "kql": [
+                    "duration_ms>500 duration_ms<=2000 $$domain $$namespace $$workload $$protocol $$endpoint role:server"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -521,29 +418,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -602,28 +485,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "-error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol -status:error workload:$workload"
                   ]
                 },
                 "labelOptions": {
@@ -636,7 +501,8 @@
                     "color": "#56a64b"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -646,28 +512,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "labelOptions": {
@@ -680,7 +528,8 @@
                     "color": "#e24d42"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -701,29 +550,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -733,32 +568,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -801,32 +619,18 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "labelOptions": {
                   "type": "custom",
                   "format": "p50"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -843,32 +647,18 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "labelOptions": {
                   "type": "custom",
                   "format": "p95"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -885,32 +675,18 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "labelOptions": {
                   "type": "custom",
                   "format": "p99"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -946,25 +722,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -983,7 +744,8 @@
                   "type": "custom",
                   "format": "{{workload}} ({{namespace}}, {{cluster}})"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1019,25 +781,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1059,7 +806,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -1085,28 +833,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1122,7 +852,8 @@
                   "page_size": 500
                 },
                 "visible": false,
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -1179,25 +910,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1216,7 +932,8 @@
                   "type": "custom",
                   "format": "p50"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -1249,25 +966,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1286,7 +988,8 @@
                   "type": "custom",
                   "format": "p95"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1433,25 +1136,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1473,7 +1161,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -1504,28 +1193,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1541,7 +1212,8 @@
                   "page_size": 500
                 },
                 "visible": false,
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -1603,25 +1275,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1640,7 +1297,8 @@
                   "type": "custom",
                   "format": "p50"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -1678,25 +1336,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1715,7 +1358,8 @@
                   "type": "custom",
                   "format": "p95"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1790,25 +1434,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1827,7 +1456,8 @@
                   "type": "custom",
                   "format": "{{clustered_resource}} | {{workload}} ({{namespace}}, {{cluster}})"
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {}
@@ -1866,28 +1496,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1906,7 +1518,8 @@
                   "type": "custom",
                   "format": "{{clustered_resource}} | {{workload}} ({{namespace}}, {{cluster}})"
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1947,25 +1560,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1984,7 +1582,8 @@
                   "type": "custom",
                   "format": "{{clustered_resource}} | {{workload}} ({{namespace}}, {{cluster}})"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2010,25 +1609,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2043,7 +1627,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "pie"
+                "chart_type": "pie",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2108,32 +1693,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -2161,29 +1729,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -2193,32 +1747,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -2283,28 +1820,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2323,7 +1842,8 @@
                   "type": "custom",
                   "format": "{{return_code}}"
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2360,28 +1880,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2400,7 +1902,8 @@
                   "type": "custom",
                   "format": "{{workload}} ({{namespace}}, {{cluster}})"
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2436,25 +1939,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2470,7 +1958,8 @@
                   "page_size": 500
                 },
                 "visible": false,
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -2496,28 +1985,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2533,7 +2004,8 @@
                   "page_size": 500
                 },
                 "visible": false,
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -2583,28 +2055,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2626,7 +2080,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2701,28 +2156,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "server"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "protocol_type": [
-                    "$protocol"
-                  ],
-                  "clustered_resource": [
-                    "$endpoint"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain resource:$endpoint role:server namespace:$namespace protocol:$protocol status:error workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2733,7 +2170,8 @@
                   },
                   "sortOrder": "DESC"
                 },
-                "chart_type": "list"
+                "chart_type": "list",
+                "kqlVersion": 1
               }
             ],
             "config": {}
@@ -2810,23 +2248,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "client"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
+                  "kql": [
+                    "domain:$domain role:client namespace:$namespace workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -2858,23 +2288,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "client"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
+                  "kql": [
+                    "domain:$domain role:client namespace:$namespace workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -2884,26 +2306,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "client"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain role:client namespace:$namespace status:error workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -2969,22 +2380,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "client"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
+                  "kql": [
+                    "domain:$domain role:client namespace:$namespace workload:$workload"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3012,19 +2415,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "client"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
+                  "kql": [
+                    "domain:$domain role:client namespace:$namespace workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -3043,7 +2437,8 @@
                   "type": "custom",
                   "format": "{{protocol_type}}"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3078,19 +2473,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "client"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
+                  "kql": [
+                    "domain:$domain role:client namespace:$namespace workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -3109,7 +2495,8 @@
                   "type": "custom",
                   "format": "{{protocol_type}}"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {}
@@ -3158,19 +2545,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "client"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
+                  "kql": [
+                    "domain:$domain role:client namespace:$namespace workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -3192,7 +2570,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "traces",
@@ -3233,22 +2612,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "client"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "status": [
-                    "error"
+                  "kql": [
+                    "domain:$domain role:client namespace:$namespace status:error workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -3264,7 +2631,8 @@
                   "page_size": 500
                 },
                 "visible": false,
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -3336,19 +2704,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "kind": [
-                    "client"
-                  ],
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
+                  "kql": [
+                    "domain:$domain role:client namespace:$namespace workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -3367,7 +2726,8 @@
                   "type": "custom",
                   "format": "p95"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -3513,10 +2873,10 @@
                     "aggregation": {
                       "function": "row_count"
                     },
-                    "filterMode": "ADVANCED_QUERY",
+                    "filterMode": "KQL",
                     "filters": {
-                      "advanced_query": [
-                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$domain AND $$namespace AND $$workload"
+                      "kql": [
+                        "protocol:(PostgreSQL OR postgresql OR MySQL OR mysql OR MariaDB OR mariadb OR MSSQL OR mssql OR Oracle OR oracle OR MongoDB OR mongodb OR Redis OR redis OR Memcached OR memcached OR Cassandra OR cassandra OR Elasticsearch OR elasticsearch OR OpenSearch OR opensearch OR DynamoDB OR dynamodb OR ClickHouse OR clickhouse OR CockroachDB OR cockroachdb OR Couchbase OR couchbase OR SQLite OR sqlite) $$domain $$namespace $$workload role:client"
                       ]
                     },
                     "sorting": {
@@ -3535,7 +2895,8 @@
                       "type": "custom",
                       "format": "{{protocol_type}}"
                     },
-                    "chart_type": "timeseries"
+                    "chart_type": "timeseries",
+                    "kqlVersion": 1
                   }
                 ],
                 "config": {
@@ -3570,10 +2931,10 @@
                         }
                       ]
                     },
-                    "filterMode": "ADVANCED_QUERY",
+                    "filterMode": "KQL",
                     "filters": {
-                      "advanced_query": [
-                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$domain AND $$namespace AND $$workload"
+                      "kql": [
+                        "protocol:(PostgreSQL OR postgresql OR MySQL OR mysql OR MariaDB OR mariadb OR MSSQL OR mssql OR Oracle OR oracle OR MongoDB OR mongodb OR Redis OR redis OR Memcached OR memcached OR Cassandra OR cassandra OR Elasticsearch OR elasticsearch OR OpenSearch OR opensearch OR DynamoDB OR dynamodb OR ClickHouse OR clickhouse OR CockroachDB OR cockroachdb OR Couchbase OR couchbase OR SQLite OR sqlite) $$domain $$namespace $$workload role:client"
                       ]
                     },
                     "sorting": {
@@ -3592,7 +2953,8 @@
                       "type": "custom",
                       "format": "{{protocol_type}}"
                     },
-                    "chart_type": "timeseries"
+                    "chart_type": "timeseries",
+                    "kqlVersion": 1
                   }
                 ],
                 "config": {}
@@ -3636,10 +2998,10 @@
                     "aggregation": {
                       "function": "row_count"
                     },
-                    "filterMode": "ADVANCED_QUERY",
+                    "filterMode": "KQL",
                     "filters": {
-                      "advanced_query": [
-                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$domain AND $$namespace AND $$workload"
+                      "kql": [
+                        "protocol:(PostgreSQL OR postgresql OR MySQL OR mysql OR MariaDB OR mariadb OR MSSQL OR mssql OR Oracle OR oracle OR MongoDB OR mongodb OR Redis OR redis OR Memcached OR memcached OR Cassandra OR cassandra OR Elasticsearch OR elasticsearch OR OpenSearch OR opensearch OR DynamoDB OR dynamodb OR ClickHouse OR clickhouse OR CockroachDB OR cockroachdb OR Couchbase OR couchbase OR SQLite OR sqlite) $$domain $$namespace $$workload role:client"
                       ]
                     },
                     "sorting": {
@@ -3661,7 +3023,8 @@
                     "fieldConfig": {
                       "unit": "number"
                     },
-                    "chart_type": "table"
+                    "chart_type": "table",
+                    "kqlVersion": 1
                   },
                   {
                     "selectedMode": "traces",
@@ -3697,10 +3060,10 @@
                     "aggregation": {
                       "function": "row_count"
                     },
-                    "filterMode": "ADVANCED_QUERY",
+                    "filterMode": "KQL",
                     "filters": {
-                      "advanced_query": [
-                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$domain AND $$namespace AND $$workload AND status = \"error\""
+                      "kql": [
+                        "protocol:(PostgreSQL OR postgresql OR MySQL OR mysql OR MariaDB OR mariadb OR MSSQL OR mssql OR Oracle OR oracle OR MongoDB OR mongodb OR Redis OR redis OR Memcached OR memcached OR Cassandra OR cassandra OR Elasticsearch OR elasticsearch OR OpenSearch OR opensearch OR DynamoDB OR dynamodb OR ClickHouse OR clickhouse OR CockroachDB OR cockroachdb OR Couchbase OR couchbase OR SQLite OR sqlite) $$domain $$namespace $$workload status:error role:client"
                       ]
                     },
                     "sorting": {
@@ -3716,7 +3079,8 @@
                       "page_size": 500
                     },
                     "visible": false,
-                    "chart_type": "table"
+                    "chart_type": "table",
+                    "kqlVersion": 1
                   },
                   {
                     "selectedMode": "formula",
@@ -3783,10 +3147,10 @@
                         }
                       ]
                     },
-                    "filterMode": "ADVANCED_QUERY",
+                    "filterMode": "KQL",
                     "filters": {
-                      "advanced_query": [
-                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$domain AND $$namespace AND $$workload"
+                      "kql": [
+                        "protocol:(PostgreSQL OR postgresql OR MySQL OR mysql OR MariaDB OR mariadb OR MSSQL OR mssql OR Oracle OR oracle OR MongoDB OR mongodb OR Redis OR redis OR Memcached OR memcached OR Cassandra OR cassandra OR Elasticsearch OR elasticsearch OR OpenSearch OR opensearch OR DynamoDB OR dynamodb OR ClickHouse OR clickhouse OR CockroachDB OR cockroachdb OR Couchbase OR couchbase OR SQLite OR sqlite) $$domain $$namespace $$workload role:client"
                       ]
                     },
                     "sorting": {
@@ -3805,7 +3169,8 @@
                       "type": "custom",
                       "format": "p95"
                     },
-                    "chart_type": "table"
+                    "chart_type": "table",
+                    "kqlVersion": 1
                   }
                 ],
                 "config": {
@@ -3902,10 +3267,10 @@
                         }
                       ]
                     },
-                    "filterMode": "ADVANCED_QUERY",
+                    "filterMode": "KQL",
                     "filters": {
-                      "advanced_query": [
-                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$domain AND $$namespace AND $$workload"
+                      "kql": [
+                        "protocol:(PostgreSQL OR postgresql OR MySQL OR mysql OR MariaDB OR mariadb OR MSSQL OR mssql OR Oracle OR oracle OR MongoDB OR mongodb OR Redis OR redis OR Memcached OR memcached OR Cassandra OR cassandra OR Elasticsearch OR elasticsearch OR OpenSearch OR opensearch OR DynamoDB OR dynamodb OR ClickHouse OR clickhouse OR CockroachDB OR cockroachdb OR Couchbase OR couchbase OR SQLite OR sqlite) $$domain $$namespace $$workload role:client"
                       ]
                     },
                     "sorting": {
@@ -3924,7 +3289,8 @@
                       "type": "custom",
                       "format": "p95"
                     },
-                    "chart_type": "table"
+                    "chart_type": "table",
+                    "kqlVersion": 1
                   }
                 ],
                 "config": {

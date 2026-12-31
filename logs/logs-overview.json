@@ -25,8 +25,9 @@
           },
           "selectType": "multiple",
           "value": [],
-          "filterMode": "MFD",
-          "filters": {}
+          "filterMode": "KQL",
+          "filters": {},
+          "kqlVersion": 1
         }
       },
       {
@@ -41,12 +42,13 @@
           },
           "selectType": "multiple",
           "value": [],
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "cluster": [
-              "$domain"
+            "kql": [
+              "domain:$domain"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -61,15 +63,13 @@
           },
           "selectType": "multiple",
           "value": [],
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "cluster": [
-              "$domain"
-            ],
-            "namespace": [
-              "$namespace"
+            "kql": [
+              "domain:$domain namespace:$namespace"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -84,18 +84,13 @@
           },
           "selectType": "multiple",
           "value": [],
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "cluster": [
-              "$domain"
-            ],
-            "namespace": [
-              "$namespace"
-            ],
-            "workload": [
-              "$workload"
+            "kql": [
+              "domain:$domain namespace:$namespace workload:$workload"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -110,21 +105,13 @@
           },
           "selectType": "multiple",
           "value": [],
-          "filterMode": "MFD",
+          "filterMode": "KQL",
           "filters": {
-            "cluster": [
-              "$domain"
-            ],
-            "namespace": [
-              "$namespace"
-            ],
-            "workload": [
-              "$workload"
-            ],
-            "pod_name": [
-              "$pod"
+            "kql": [
+              "domain:$domain namespace:$namespace instance:$pod workload:$workload"
             ]
-          }
+          },
+          "kqlVersion": 1
         }
       },
       {
@@ -157,25 +144,14 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -198,28 +174,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -247,23 +210,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
+                  "kql": [
+                    "domain:$domain namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "logs",
@@ -273,28 +228,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -360,25 +302,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -407,22 +338,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -441,7 +360,8 @@
                   "type": "custom",
                   "format": "{{level}}"
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -468,22 +388,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -498,7 +406,8 @@
                   "page": 1,
                   "page_size": 15
                 },
-                "chart_type": "pie"
+                "chart_type": "pie",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -534,19 +443,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
+                  "kql": [
+                    "domain:$domain namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -568,7 +468,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "logs",
@@ -594,24 +495,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -627,7 +514,8 @@
                   "page_size": 500
                 },
                 "visible": false,
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -684,19 +572,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
+                  "kql": [
+                    "domain:$domain namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -718,7 +597,8 @@
                 "fieldConfig": {
                   "unit": "bytes"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -816,28 +696,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -865,27 +732,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "WARN",
-                    "WARNING"
+                  "kql": [
+                    "domain:$domain type:(WARN OR WARNING) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -913,23 +768,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
+                  "kql": [
+                    "domain:$domain namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "logs",
@@ -939,28 +786,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -1019,24 +853,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "labelOptions": {
@@ -1049,7 +869,8 @@
                     "color": "#e24d42"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "logs",
@@ -1059,23 +880,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "WARN",
-                    "WARNING"
+                  "kql": [
+                    "domain:$domain type:(WARN OR WARNING) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "labelOptions": {
@@ -1088,7 +896,8 @@
                     "color": "#ef843c"
                   }
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1109,23 +918,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
+                  "kql": [
+                    "domain:$domain namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "logs",
@@ -1135,28 +936,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -1208,24 +996,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1244,7 +1018,8 @@
                   "type": "custom",
                   "format": "{{workload}} ({{namespace}}, {{cluster}})"
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1280,24 +1055,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1316,7 +1077,8 @@
                   "type": "custom",
                   "format": "{{workload}} ({{namespace}}, {{cluster}})"
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1343,24 +1105,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1382,7 +1130,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1437,24 +1186,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "ERROR",
-                    "FATAL",
-                    "PANIC"
+                  "kql": [
+                    "domain:$domain type:(ERROR OR FATAL OR PANIC) namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1465,7 +1200,8 @@
                   },
                   "sortOrder": "DESC"
                 },
-                "chart_type": "list"
+                "chart_type": "list",
+                "kqlVersion": 1
               }
             ],
             "config": {}
@@ -1563,25 +1299,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1604,26 +1329,15 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "visible": false,
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "formula",
@@ -1662,25 +1376,14 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
-                "chart_type": "stat"
+                "chart_type": "stat",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1721,22 +1424,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1755,7 +1446,8 @@
                   "type": "custom",
                   "format": "{{cluster}} / {{namespace}}"
                 },
-                "chart_type": "timeseries"
+                "chart_type": "timeseries",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1800,22 +1492,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1834,7 +1514,8 @@
                   "type": "custom",
                   "format": "{{workload}} ({{namespace}}, {{cluster}})"
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1872,22 +1553,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1906,7 +1575,8 @@
                   "type": "custom",
                   "format": "{{host}} / {{cluster}}"
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1937,22 +1607,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -1974,7 +1632,8 @@
                 "fieldConfig": {
                   "unit": "number"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "logs",
@@ -2002,22 +1661,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2039,7 +1686,8 @@
                 "fieldConfig": {
                   "unit": "bytes"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               },
               {
                 "selectedMode": "logs",
@@ -2067,22 +1715,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2104,7 +1740,8 @@
                 "fieldConfig": {
                   "unit": "bytes"
                 },
-                "chart_type": "table"
+                "chart_type": "table",
+                "kqlVersion": 1
               }
             ],
             "config": {}
@@ -2135,22 +1772,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2165,7 +1790,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "pie"
+                "chart_type": "pie",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2198,22 +1824,10 @@
                     }
                   ]
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
+                  "kql": [
+                    "domain:$domain type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2228,7 +1842,8 @@
                   "page": 1,
                   "page_size": 10
                 },
-                "chart_type": "pie"
+                "chart_type": "pie",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2327,25 +1942,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
-                  ],
-                  "freeSearch": [
-                    "$search"
+                  "kql": [
+                    "domain:$domain body:$search type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2364,7 +1964,8 @@
                   "type": "custom",
                   "format": "{{level}}"
                 },
-                "chart_type": "bar"
+                "chart_type": "bar",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2401,25 +2002,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
-                  ],
-                  "freeSearch": [
-                    "$search"
+                  "kql": [
+                    "domain:$domain body:$search type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2438,7 +2024,8 @@
                   "type": "custom",
                   "format": "{{workload}} ({{namespace}}, {{cluster}})"
                 },
-                "chart_type": "topList"
+                "chart_type": "topList",
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -2484,25 +2071,10 @@
                 "aggregation": {
                   "function": "row_count"
                 },
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "cluster": [
-                    "$domain"
-                  ],
-                  "namespace": [
-                    "$namespace"
-                  ],
-                  "workload": [
-                    "$workload"
-                  ],
-                  "pod_name": [
-                    "$pod"
-                  ],
-                  "level": [
-                    "$level"
-                  ],
-                  "freeSearch": [
-                    "$search"
+                  "kql": [
+                    "domain:$domain body:$search type:$level namespace:$namespace instance:$pod workload:$workload"
                   ]
                 },
                 "sorting": {
@@ -2513,7 +2085,8 @@
                   },
                   "sortOrder": "DESC"
                 },
-                "chart_type": "list"
+                "chart_type": "list",
+                "kqlVersion": 1
               }
             ],
             "config": {}
