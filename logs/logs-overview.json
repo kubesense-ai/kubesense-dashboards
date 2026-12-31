@@ -1,0 +1,2550 @@
+{
+  "$schema": "../.schema/dashboard.schema.json",
+  "meta": {
+    "key": "logs-overview",
+    "version": 1,
+    "tags": [
+      "logs"
+    ]
+  },
+  "name": "Logs Overview",
+  "description": "Log volume, errors and the patterns behind them, from the cluster down to one pod. Needs logs: panels stay empty until logs are collected.",
+  "preset": {
+    "gridLayout": [],
+    "panels": [],
+    "variables": [
+      {
+        "name": "cluster",
+        "description": "",
+        "meta": {
+          "variableType": "logs",
+          "fieldMeta": {
+            "field": "cluster",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filterMode": "MFD",
+          "filters": {}
+        }
+      },
+      {
+        "name": "namespace",
+        "description": "",
+        "meta": {
+          "variableType": "logs",
+          "fieldMeta": {
+            "field": "namespace",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filterMode": "MFD",
+          "filters": {
+            "cluster": [
+              "$cluster"
+            ]
+          }
+        }
+      },
+      {
+        "name": "workload",
+        "description": "",
+        "meta": {
+          "variableType": "logs",
+          "fieldMeta": {
+            "field": "workload",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filterMode": "MFD",
+          "filters": {
+            "cluster": [
+              "$cluster"
+            ],
+            "namespace": [
+              "$namespace"
+            ]
+          }
+        }
+      },
+      {
+        "name": "pod",
+        "description": "",
+        "meta": {
+          "variableType": "logs",
+          "fieldMeta": {
+            "field": "pod_name",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filterMode": "MFD",
+          "filters": {
+            "cluster": [
+              "$cluster"
+            ],
+            "namespace": [
+              "$namespace"
+            ],
+            "workload": [
+              "$workload"
+            ]
+          }
+        }
+      },
+      {
+        "name": "level",
+        "description": "Error and warning panels keep their own levels and ignore this.",
+        "meta": {
+          "variableType": "logs",
+          "fieldMeta": {
+            "field": "level",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filterMode": "MFD",
+          "filters": {
+            "cluster": [
+              "$cluster"
+            ],
+            "namespace": [
+              "$namespace"
+            ],
+            "workload": [
+              "$workload"
+            ],
+            "pod_name": [
+              "$pod"
+            ]
+          }
+        }
+      },
+      {
+        "name": "search",
+        "description": "Text to find in the log body. Used by the Search tab; empty shows every log.",
+        "meta": {
+          "variableType": "textbox",
+          "defaultValue": "",
+          "value": ""
+        }
+      }
+    ],
+    "subGrids": [],
+    "subGridLayout": [],
+    "tabs": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "panels": [
+          {
+            "name": "Logs",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "chart_type": "stat"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Errors",
+            "description": "ERROR, FATAL and PANIC logs. Ignores the level variable.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "B",
+                "expression": "A"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Error share",
+            "description": "ERROR, FATAL and PANIC logs as a share of all logs. Ignores the level variable.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "logs",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error share"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage",
+              "thresholds": [
+                {
+                  "threshold": 5,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 1,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Log volume",
+            "description": "Size of the log bodies.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "chart_type": "stat"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Logs by level",
+            "description": "Logs without a recognised level are UNKNOWN.",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "level",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 15
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{level}}"
+                },
+                "chart_type": "bar"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "Level share",
+            "description": "",
+            "panelType": "pie",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "level",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 15
+                },
+                "chart_type": "pie"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Workloads",
+            "description": "One row per cluster, namespace and workload. Ignores the level variable.",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Logs"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "logs",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "visible": false,
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B+A*0",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Errors"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                }
+              },
+              {
+                "selectedMode": "formula",
+                "label": "D",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error share"
+                },
+                "fieldConfig": {
+                  "unit": "percentage"
+                }
+              },
+              {
+                "selectedMode": "logs",
+                "label": "E",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Volume"
+                },
+                "fieldConfig": {
+                  "unit": "bytes"
+                },
+                "chart_type": "table"
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "error-share",
+                  "columnId": "error-share",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [
+                    {
+                      "operator": ">",
+                      "value": 1,
+                      "style": "light-yellow-background"
+                    },
+                    {
+                      "operator": ">",
+                      "value": 5,
+                      "style": "light-red-background"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "i": "1",
+            "x": 3,
+            "y": 0,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "i": "2",
+            "x": 6,
+            "y": 0,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "i": "3",
+            "x": 9,
+            "y": 0,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "i": "4",
+            "x": 0,
+            "y": 2,
+            "w": 9,
+            "h": 4
+          },
+          {
+            "i": "5",
+            "x": 9,
+            "y": 2,
+            "w": 3,
+            "h": 4
+          },
+          {
+            "i": "6",
+            "x": 0,
+            "y": 6,
+            "w": 12,
+            "h": 6
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      },
+      {
+        "id": "errors",
+        "title": "Errors",
+        "panels": [
+          {
+            "name": "Errors",
+            "description": "ERROR, FATAL and PANIC logs.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "B",
+                "expression": "A"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Warnings",
+            "description": "WARN and WARNING logs.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "WARN",
+                    "WARNING"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "B",
+                "expression": "A"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Error share",
+            "description": "ERROR, FATAL and PANIC logs as a share of all logs. Ignores the level variable.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "logs",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error share"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage",
+              "thresholds": [
+                {
+                  "threshold": 5,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 1,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Errors and warnings",
+            "description": "",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Errors"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#e24d42"
+                  }
+                },
+                "chart_type": "bar"
+              },
+              {
+                "selectedMode": "logs",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "WARN",
+                    "WARNING"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Warnings"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#ef843c"
+                  }
+                },
+                "chart_type": "bar"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "Error share over time",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "timeseries"
+              },
+              {
+                "selectedMode": "logs",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "timeseries"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error share"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#e24d42"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage",
+              "yAxisIncludeZero": true
+            }
+          },
+          {
+            "name": "Errors by workload",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{workload}} ({{namespace}}, {{cluster}})"
+                },
+                "chart_type": "topList"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Errors by workload over time",
+            "description": "The 10 workloads with the most errors.",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{workload}} ({{namespace}}, {{cluster}})"
+                },
+                "chart_type": "bar"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "Error patterns",
+            "description": "Error messages grouped after times, ids and numbers are masked.",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "pattern",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Errors"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table"
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "pattern",
+                  "columnId": "pattern",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 1000
+                }
+              ]
+            }
+          },
+          {
+            "name": "Latest errors",
+            "description": "",
+            "panelType": "list",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [
+                  {
+                    "field": "timestamp",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "level",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "body",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "ERROR",
+                    "FATAL",
+                    "PANIC"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "timestamp",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "chart_type": "list"
+              }
+            ],
+            "config": {}
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "1",
+            "x": 4,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "2",
+            "x": 8,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "3",
+            "x": 0,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "4",
+            "x": 6,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "5",
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "6",
+            "x": 6,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "7",
+            "x": 0,
+            "y": 10,
+            "w": 12,
+            "h": 6
+          },
+          {
+            "i": "8",
+            "x": 0,
+            "y": 16,
+            "w": 12,
+            "h": 6
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      },
+      {
+        "id": "volume",
+        "title": "Volume",
+        "panels": [
+          {
+            "name": "Log volume",
+            "description": "Size of the log bodies.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "chart_type": "stat"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Logs per second",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "B",
+                "expression": "A/$__bucketDuration",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Logs per second"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "auto",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Average log size",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "avg",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "chart_type": "stat"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Volume by namespace",
+            "description": "The 10 largest namespaces.",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{cluster}} / {{namespace}}"
+                },
+                "chart_type": "timeseries"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes",
+              "stackSeries": true,
+              "fillOpacity": 40
+            }
+          },
+          {
+            "name": "Volume by workload",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{workload}} ({{namespace}}, {{cluster}})"
+                },
+                "chart_type": "topList"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes"
+            }
+          },
+          {
+            "name": "Volume by node",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "host",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{host}} / {{cluster}}"
+                },
+                "chart_type": "topList"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes"
+            }
+          },
+          {
+            "name": "Namespaces",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Logs"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "logs",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Volume"
+                },
+                "fieldConfig": {
+                  "unit": "bytes"
+                },
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "logs",
+                "label": "C",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "avg",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Average size"
+                },
+                "fieldConfig": {
+                  "unit": "bytes"
+                },
+                "chart_type": "table"
+              }
+            ],
+            "config": {}
+          },
+          {
+            "name": "Volume by source",
+            "description": "",
+            "panelType": "pie",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "source",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "pie"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes"
+            }
+          },
+          {
+            "name": "Volume by format",
+            "description": "",
+            "panelType": "pie",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "format",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "body_length",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "pie"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes"
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "1",
+            "x": 4,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "2",
+            "x": 8,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "3",
+            "x": 0,
+            "y": 2,
+            "w": 12,
+            "h": 4
+          },
+          {
+            "i": "4",
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "5",
+            "x": 6,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "6",
+            "x": 0,
+            "y": 10,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "i": "7",
+            "x": 6,
+            "y": 10,
+            "w": 3,
+            "h": 5
+          },
+          {
+            "i": "8",
+            "x": 9,
+            "y": 10,
+            "w": 3,
+            "h": 5
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      },
+      {
+        "id": "search",
+        "title": "Search",
+        "panels": [
+          {
+            "name": "Matching logs",
+            "description": "Logs whose body contains the search text, by level.",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "level",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ],
+                  "freeSearch": [
+                    "$search"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 15
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{level}}"
+                },
+                "chart_type": "bar"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "Matches by workload",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ],
+                  "freeSearch": [
+                    "$search"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{workload}} ({{namespace}}, {{cluster}})"
+                },
+                "chart_type": "topList"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Latest matching logs",
+            "description": "",
+            "panelType": "list",
+            "queries": [
+              {
+                "selectedMode": "logs",
+                "label": "A",
+                "columnFields": [
+                  {
+                    "field": "timestamp",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "level",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "body",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "pod_name": [
+                    "$pod"
+                  ],
+                  "level": [
+                    "$level"
+                  ],
+                  "freeSearch": [
+                    "$search"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "timestamp",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "chart_type": "list"
+              }
+            ],
+            "config": {}
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 4
+          },
+          {
+            "i": "1",
+            "x": 8,
+            "y": 0,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "i": "2",
+            "x": 0,
+            "y": 4,
+            "w": 12,
+            "h": 8
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      }
+    ]
+  }
+}

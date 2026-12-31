@@ -1,0 +1,3997 @@
+{
+  "$schema": "../.schema/dashboard.schema.json",
+  "meta": {
+    "key": "apm-service-overview",
+    "version": 1,
+    "tags": [
+      "apm",
+      "traces"
+    ]
+  },
+  "name": "APM Service Overview",
+  "description": "Traffic, errors, latency and dependencies of every traced service, from the cluster down to one endpoint. Needs traces: panels stay empty until a service sends them.",
+  "preset": {
+    "gridLayout": [],
+    "panels": [],
+    "variables": [
+      {
+        "name": "cluster",
+        "description": "",
+        "meta": {
+          "variableType": "traces",
+          "fieldMeta": {
+            "field": "cluster",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filterMode": "MFD",
+          "filters": {}
+        }
+      },
+      {
+        "name": "namespace",
+        "description": "",
+        "meta": {
+          "variableType": "traces",
+          "fieldMeta": {
+            "field": "namespace",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filterMode": "MFD",
+          "filters": {
+            "cluster": [
+              "$cluster"
+            ]
+          }
+        }
+      },
+      {
+        "name": "workload",
+        "description": "",
+        "meta": {
+          "variableType": "traces",
+          "fieldMeta": {
+            "field": "workload",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filterMode": "MFD",
+          "filters": {
+            "cluster": [
+              "$cluster"
+            ],
+            "namespace": [
+              "$namespace"
+            ]
+          }
+        }
+      },
+      {
+        "name": "protocol",
+        "description": "Narrows incoming requests. The Dependencies tab shows outgoing calls and ignores it.",
+        "meta": {
+          "variableType": "traces",
+          "fieldMeta": {
+            "field": "protocol_type",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filterMode": "MFD",
+          "filters": {
+            "kind": [
+              "server"
+            ],
+            "cluster": [
+              "$cluster"
+            ],
+            "namespace": [
+              "$namespace"
+            ],
+            "workload": [
+              "$workload"
+            ]
+          }
+        }
+      },
+      {
+        "name": "endpoint",
+        "description": "Narrows incoming requests. The Dependencies tab shows outgoing calls and ignores it.",
+        "meta": {
+          "variableType": "traces",
+          "fieldMeta": {
+            "field": "clustered_resource",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "filterMode": "MFD",
+          "filters": {
+            "kind": [
+              "server"
+            ],
+            "cluster": [
+              "$cluster"
+            ],
+            "namespace": [
+              "$namespace"
+            ],
+            "workload": [
+              "$workload"
+            ],
+            "protocol_type": [
+              "$protocol"
+            ]
+          }
+        }
+      }
+    ],
+    "subGrids": [],
+    "subGridLayout": [],
+    "eventOverlays": [
+      {
+        "name": "Deployments",
+        "color": "purple",
+        "filterMode": "MFD",
+        "filters": {
+          "type": [
+            "deployment"
+          ]
+        }
+      }
+    ],
+    "tabs": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "panels": [
+          {
+            "name": "Request rate",
+            "description": "Incoming requests per second (server spans).",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "B",
+                "expression": "A/$__bucketDuration",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Request rate"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "reqps",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Error rate",
+            "description": "Share of incoming requests whose status is error.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error rate"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage",
+              "thresholds": [
+                {
+                  "threshold": 5,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 1,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "p50 latency",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p50",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "chart_type": "stat"
+              }
+            ],
+            "config": {
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "p95 latency",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p95",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "chart_type": "stat"
+              }
+            ],
+            "config": {
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "p99 latency",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p99",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "chart_type": "stat"
+              }
+            ],
+            "config": {
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Apdex (T = 500 ms)",
+            "description": "Requests within 500 ms count in full, requests within 2 s count half, slower ones do not count.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "ADVANCED_QUERY",
+                "filters": {
+                  "advanced_query": [
+                    "kind = \"server\" AND duration_ms <= 500 AND $$cluster AND $$namespace AND $$workload AND $$protocol AND $$endpoint"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "ADVANCED_QUERY",
+                "filters": {
+                  "advanced_query": [
+                    "kind = \"server\" AND duration_ms > 500 AND duration_ms <= 2000 AND $$cluster AND $$namespace AND $$workload AND $$protocol AND $$endpoint"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "C",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "D",
+                "expression": "(A+B/2)/C",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Apdex"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "auto",
+              "thresholds": [
+                {
+                  "threshold": 0.8,
+                  "color": "#56a64b",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 0.5,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#e24d42",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Requests",
+            "description": "Incoming requests by outcome.",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "-error"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "OK"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#56a64b"
+                  }
+                },
+                "chart_type": "bar"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#e24d42"
+                  }
+                },
+                "chart_type": "bar"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "Error rate over time",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "timeseries"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "timeseries"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error rate"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#e24d42"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage",
+              "yAxisIncludeZero": true
+            }
+          },
+          {
+            "name": "Latency",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p50",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p50"
+                },
+                "chart_type": "timeseries"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p95",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p95"
+                },
+                "chart_type": "timeseries"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "C",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p99",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p99"
+                },
+                "chart_type": "timeseries"
+              }
+            ],
+            "config": {
+              "tooltipMode": "all"
+            }
+          },
+          {
+            "name": "Requests by service",
+            "description": "The 10 busiest services.",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{workload}} ({{namespace}}, {{cluster}})"
+                },
+                "chart_type": "timeseries"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Services",
+            "description": "One row per cluster, namespace and workload.",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Requests"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "visible": false,
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B+A*0",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Errors"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                }
+              },
+              {
+                "selectedMode": "formula",
+                "label": "D",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error rate"
+                },
+                "fieldConfig": {
+                  "unit": "percentage"
+                }
+              },
+              {
+                "selectedMode": "traces",
+                "label": "E",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p50",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p50"
+                },
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "F",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p95",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p95"
+                },
+                "chart_type": "table"
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "error-rate",
+                  "columnId": "error-rate",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [
+                    {
+                      "operator": ">",
+                      "value": 1,
+                      "style": "light-yellow-background"
+                    },
+                    {
+                      "operator": ">",
+                      "value": 5,
+                      "style": "light-red-background"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "1",
+            "x": 2,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "2",
+            "x": 4,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "3",
+            "x": 6,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "4",
+            "x": 8,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "5",
+            "x": 10,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "6",
+            "x": 0,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "7",
+            "x": 6,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "8",
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "9",
+            "x": 6,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "10",
+            "x": 0,
+            "y": 10,
+            "w": 12,
+            "h": 6
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      },
+      {
+        "id": "endpoints",
+        "title": "Endpoints",
+        "panels": [
+          {
+            "name": "Endpoints",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Requests"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "visible": false,
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B+A*0",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Errors"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                }
+              },
+              {
+                "selectedMode": "formula",
+                "label": "D",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error rate"
+                },
+                "fieldConfig": {
+                  "unit": "percentage"
+                }
+              },
+              {
+                "selectedMode": "traces",
+                "label": "E",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p50",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p50"
+                },
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "F",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p95",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p95"
+                },
+                "chart_type": "table"
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "error-rate",
+                  "columnId": "error-rate",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [
+                    {
+                      "operator": ">",
+                      "value": 1,
+                      "style": "light-yellow-background"
+                    },
+                    {
+                      "operator": ">",
+                      "value": 5,
+                      "style": "light-red-background"
+                    }
+                  ]
+                },
+                {
+                  "id": "clustered_resource",
+                  "columnId": "clustered_resource",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 360
+                }
+              ]
+            }
+          },
+          {
+            "name": "Slowest endpoints (p95)",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p95",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{clustered_resource}} | {{workload}} ({{namespace}}, {{cluster}})"
+                },
+                "chart_type": "topList"
+              }
+            ],
+            "config": {}
+          },
+          {
+            "name": "Endpoints with the most errors",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{clustered_resource}} | {{workload}} ({{namespace}}, {{cluster}})"
+                },
+                "chart_type": "topList"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Requests by endpoint",
+            "description": "The 10 busiest endpoints.",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{clustered_resource}} | {{workload}} ({{namespace}}, {{cluster}})"
+                },
+                "chart_type": "timeseries"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Requests by method",
+            "description": "",
+            "panelType": "pie",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "subtype",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "pie"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 12,
+            "h": 7
+          },
+          {
+            "i": "1",
+            "x": 0,
+            "y": 7,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "2",
+            "x": 6,
+            "y": 7,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "3",
+            "x": 0,
+            "y": 11,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "4",
+            "x": 6,
+            "y": 11,
+            "w": 6,
+            "h": 4
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      },
+      {
+        "id": "errors",
+        "title": "Errors",
+        "panels": [
+          {
+            "name": "Errors",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "B",
+                "expression": "A"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Error rate",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error rate"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage",
+              "thresholds": [
+                {
+                  "threshold": 5,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 1,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Errors by status code",
+            "description": "HTTP and gRPC codes as the service returned them.",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "return_code",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 15
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{return_code}}"
+                },
+                "chart_type": "bar"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "Errors by service",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{workload}} ({{namespace}}, {{cluster}})"
+                },
+                "chart_type": "topList"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Error rate by service",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "visible": false,
+                "chart_type": "topList"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "visible": false,
+                "chart_type": "topList"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{workload}} ({{namespace}}, {{cluster}})"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage"
+            }
+          },
+          {
+            "name": "Error reasons",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "issue_reason",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Errors"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table"
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "issue_reason",
+                  "columnId": "issue_reason",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 600
+                }
+              ]
+            }
+          },
+          {
+            "name": "Latest failed requests",
+            "description": "",
+            "panelType": "list",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [
+                  {
+                    "field": "start_timestamp",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "subtype",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "return_code",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "duration",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "issue_reason",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "server"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "protocol_type": [
+                    "$protocol"
+                  ],
+                  "clustered_resource": [
+                    "$endpoint"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "start_timestamp",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "chart_type": "list"
+              }
+            ],
+            "config": {}
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "i": "1",
+            "x": 6,
+            "y": 0,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "i": "2",
+            "x": 0,
+            "y": 2,
+            "w": 12,
+            "h": 4
+          },
+          {
+            "i": "3",
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "4",
+            "x": 6,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "5",
+            "x": 0,
+            "y": 10,
+            "w": 12,
+            "h": 4
+          },
+          {
+            "i": "6",
+            "x": 0,
+            "y": 14,
+            "w": 12,
+            "h": 6
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      },
+      {
+        "id": "dependencies",
+        "title": "Dependencies",
+        "panels": [
+          {
+            "name": "Outgoing call rate",
+            "description": "Calls the selected services make to others (client spans), per second.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "client"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "B",
+                "expression": "A/$__bucketDuration",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Call rate"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "reqps",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Outgoing error rate",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "client"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "client"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error rate"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage",
+              "thresholds": [
+                {
+                  "threshold": 5,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 1,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Outgoing p95 latency",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p95",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "client"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ]
+                },
+                "chart_type": "stat"
+              }
+            ],
+            "config": {
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Calls by protocol",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "protocol_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "client"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 15
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{protocol_type}}"
+                },
+                "chart_type": "timeseries"
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true,
+              "fillOpacity": 40
+            }
+          },
+          {
+            "name": "p95 latency by protocol",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "protocol_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p95",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "client"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 15
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{protocol_type}}"
+                },
+                "chart_type": "timeseries"
+              }
+            ],
+            "config": {}
+          },
+          {
+            "name": "Dependencies",
+            "description": "One row per calling service and target. A target the caller did not report shows as n/a.",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "traces",
+                "label": "A",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "server",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "server_namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "protocol_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "client"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Calls"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "traces",
+                "label": "B",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "server",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "server_namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "protocol_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "client"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ],
+                  "status": [
+                    "error"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "visible": false,
+                "chart_type": "table"
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B+A*0",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Errors"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                }
+              },
+              {
+                "selectedMode": "formula",
+                "label": "D",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Error rate"
+                },
+                "fieldConfig": {
+                  "unit": "percentage"
+                }
+              },
+              {
+                "selectedMode": "traces",
+                "label": "E",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "cluster",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "workload",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "server",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "server_namespace",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "protocol_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p95",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "MFD",
+                "filters": {
+                  "kind": [
+                    "client"
+                  ],
+                  "cluster": [
+                    "$cluster"
+                  ],
+                  "namespace": [
+                    "$namespace"
+                  ],
+                  "workload": [
+                    "$workload"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p95"
+                },
+                "chart_type": "table"
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "error-rate",
+                  "columnId": "error-rate",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [
+                    {
+                      "operator": ">",
+                      "value": 1,
+                      "style": "light-yellow-background"
+                    },
+                    {
+                      "operator": ">",
+                      "value": 5,
+                      "style": "light-red-background"
+                    }
+                  ],
+                  "width": 100
+                },
+                {
+                  "id": "server",
+                  "columnId": "server",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "target",
+                  "width": 240
+                },
+                {
+                  "id": "server_namespace",
+                  "columnId": "server_namespace",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "target namespace"
+                },
+                {
+                  "id": "protocol_type",
+                  "columnId": "protocol_type",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 110
+                },
+                {
+                  "id": "calls",
+                  "columnId": "calls",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 80
+                },
+                {
+                  "id": "errors",
+                  "columnId": "errors",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 80
+                },
+                {
+                  "id": "p95",
+                  "columnId": "p95",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 100
+                }
+              ]
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "1",
+            "x": 4,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "2",
+            "x": 8,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "3",
+            "x": 0,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "4",
+            "x": 6,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "5",
+            "x": 0,
+            "y": 6,
+            "w": 12,
+            "h": 6
+          }
+        ],
+        "subGrids": [
+          {
+            "id": "databases",
+            "title": "Databases",
+            "collapsed": false,
+            "panels": [
+              {
+                "name": "Queries by database system",
+                "description": "",
+                "panelType": "timeSeries",
+                "queries": [
+                  {
+                    "selectedMode": "traces",
+                    "label": "A",
+                    "columnFields": [],
+                    "groupBy": [
+                      {
+                        "field": "protocol_type",
+                        "type": "string",
+                        "is_attribute": false
+                      }
+                    ],
+                    "aggregation": {
+                      "function": "row_count"
+                    },
+                    "filterMode": "ADVANCED_QUERY",
+                    "filters": {
+                      "advanced_query": [
+                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$cluster AND $$namespace AND $$workload"
+                      ]
+                    },
+                    "sorting": {
+                      "sortBy": {
+                        "field": "",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      "sortOrder": "DESC"
+                    },
+                    "pagination": {
+                      "page": 1,
+                      "page_size": 15
+                    },
+                    "labelOptions": {
+                      "type": "custom",
+                      "format": "{{protocol_type}}"
+                    },
+                    "chart_type": "timeseries"
+                  }
+                ],
+                "config": {
+                  "yAxisLabelFormatter": "number",
+                  "stackSeries": true,
+                  "fillOpacity": 40
+                }
+              },
+              {
+                "name": "p95 query time by database system",
+                "description": "",
+                "panelType": "timeSeries",
+                "queries": [
+                  {
+                    "selectedMode": "traces",
+                    "label": "A",
+                    "columnFields": [],
+                    "groupBy": [
+                      {
+                        "field": "protocol_type",
+                        "type": "string",
+                        "is_attribute": false
+                      }
+                    ],
+                    "aggregation": {
+                      "function": "p95",
+                      "fields": [
+                        {
+                          "field": "duration",
+                          "type": "float",
+                          "is_attribute": false
+                        }
+                      ]
+                    },
+                    "filterMode": "ADVANCED_QUERY",
+                    "filters": {
+                      "advanced_query": [
+                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$cluster AND $$namespace AND $$workload"
+                      ]
+                    },
+                    "sorting": {
+                      "sortBy": {
+                        "field": "",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      "sortOrder": "DESC"
+                    },
+                    "pagination": {
+                      "page": 1,
+                      "page_size": 15
+                    },
+                    "labelOptions": {
+                      "type": "custom",
+                      "format": "{{protocol_type}}"
+                    },
+                    "chart_type": "timeseries"
+                  }
+                ],
+                "config": {}
+              },
+              {
+                "name": "Databases",
+                "description": "",
+                "panelType": "table",
+                "queries": [
+                  {
+                    "selectedMode": "traces",
+                    "label": "A",
+                    "columnFields": [],
+                    "groupBy": [
+                      {
+                        "field": "cluster",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "server",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "server_namespace",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "app_db",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "protocol_type",
+                        "type": "string",
+                        "is_attribute": false
+                      }
+                    ],
+                    "aggregation": {
+                      "function": "row_count"
+                    },
+                    "filterMode": "ADVANCED_QUERY",
+                    "filters": {
+                      "advanced_query": [
+                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$cluster AND $$namespace AND $$workload"
+                      ]
+                    },
+                    "sorting": {
+                      "sortBy": {
+                        "field": "",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      "sortOrder": "DESC"
+                    },
+                    "pagination": {
+                      "page": 1,
+                      "page_size": 500
+                    },
+                    "labelOptions": {
+                      "type": "custom",
+                      "format": "Queries"
+                    },
+                    "fieldConfig": {
+                      "unit": "number"
+                    },
+                    "chart_type": "table"
+                  },
+                  {
+                    "selectedMode": "traces",
+                    "label": "B",
+                    "columnFields": [],
+                    "groupBy": [
+                      {
+                        "field": "cluster",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "server",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "server_namespace",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "app_db",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "protocol_type",
+                        "type": "string",
+                        "is_attribute": false
+                      }
+                    ],
+                    "aggregation": {
+                      "function": "row_count"
+                    },
+                    "filterMode": "ADVANCED_QUERY",
+                    "filters": {
+                      "advanced_query": [
+                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$cluster AND $$namespace AND $$workload AND status = \"error\""
+                      ]
+                    },
+                    "sorting": {
+                      "sortBy": {
+                        "field": "",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      "sortOrder": "DESC"
+                    },
+                    "pagination": {
+                      "page": 1,
+                      "page_size": 500
+                    },
+                    "visible": false,
+                    "chart_type": "table"
+                  },
+                  {
+                    "selectedMode": "formula",
+                    "label": "C",
+                    "expression": "B+A*0",
+                    "labelOptions": {
+                      "type": "custom",
+                      "format": "Errors"
+                    },
+                    "fieldConfig": {
+                      "unit": "number"
+                    }
+                  },
+                  {
+                    "selectedMode": "formula",
+                    "label": "D",
+                    "expression": "B*100/A",
+                    "labelOptions": {
+                      "type": "custom",
+                      "format": "Error rate"
+                    },
+                    "fieldConfig": {
+                      "unit": "percentage"
+                    }
+                  },
+                  {
+                    "selectedMode": "traces",
+                    "label": "E",
+                    "columnFields": [],
+                    "groupBy": [
+                      {
+                        "field": "cluster",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "server",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "server_namespace",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "app_db",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "protocol_type",
+                        "type": "string",
+                        "is_attribute": false
+                      }
+                    ],
+                    "aggregation": {
+                      "function": "p95",
+                      "fields": [
+                        {
+                          "field": "duration",
+                          "type": "float",
+                          "is_attribute": false
+                        }
+                      ]
+                    },
+                    "filterMode": "ADVANCED_QUERY",
+                    "filters": {
+                      "advanced_query": [
+                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$cluster AND $$namespace AND $$workload"
+                      ]
+                    },
+                    "sorting": {
+                      "sortBy": {
+                        "field": "",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      "sortOrder": "DESC"
+                    },
+                    "pagination": {
+                      "page": 1,
+                      "page_size": 500
+                    },
+                    "labelOptions": {
+                      "type": "custom",
+                      "format": "p95"
+                    },
+                    "chart_type": "table"
+                  }
+                ],
+                "config": {
+                  "columnFormatting": [
+                    {
+                      "id": "error-rate",
+                      "columnId": "error-rate",
+                      "cellType": "number",
+                      "colorMode": "conditions",
+                      "conditions": [
+                        {
+                          "operator": ">",
+                          "value": 1,
+                          "style": "light-yellow-background"
+                        },
+                        {
+                          "operator": ">",
+                          "value": 5,
+                          "style": "light-red-background"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "server",
+                      "columnId": "server",
+                      "cellType": "number",
+                      "colorMode": "conditions",
+                      "conditions": [],
+                      "displayName": "database server",
+                      "width": 300
+                    },
+                    {
+                      "id": "server_namespace",
+                      "columnId": "server_namespace",
+                      "cellType": "number",
+                      "colorMode": "conditions",
+                      "conditions": [],
+                      "displayName": "server namespace"
+                    },
+                    {
+                      "id": "app_db",
+                      "columnId": "app_db",
+                      "cellType": "number",
+                      "colorMode": "conditions",
+                      "conditions": [],
+                      "displayName": "database"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "Slowest queries",
+                "description": "The 50 statements with the highest p95.",
+                "panelType": "table",
+                "queries": [
+                  {
+                    "selectedMode": "traces",
+                    "label": "A",
+                    "columnFields": [],
+                    "groupBy": [
+                      {
+                        "field": "cluster",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "namespace",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "workload",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "server",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "clustered_resource",
+                        "type": "string",
+                        "is_attribute": false
+                      }
+                    ],
+                    "aggregation": {
+                      "function": "p95",
+                      "fields": [
+                        {
+                          "field": "duration",
+                          "type": "float",
+                          "is_attribute": false
+                        }
+                      ]
+                    },
+                    "filterMode": "ADVANCED_QUERY",
+                    "filters": {
+                      "advanced_query": [
+                        "kind = \"client\" AND protocol_type IN (\"PostgreSQL\", \"postgresql\", \"MySQL\", \"mysql\", \"MariaDB\", \"mariadb\", \"MSSQL\", \"mssql\", \"Oracle\", \"oracle\", \"MongoDB\", \"mongodb\", \"Redis\", \"redis\", \"Memcached\", \"memcached\", \"Cassandra\", \"cassandra\", \"Elasticsearch\", \"elasticsearch\", \"OpenSearch\", \"opensearch\", \"DynamoDB\", \"dynamodb\", \"ClickHouse\", \"clickhouse\", \"CockroachDB\", \"cockroachdb\", \"Couchbase\", \"couchbase\", \"SQLite\", \"sqlite\") AND $$cluster AND $$namespace AND $$workload"
+                      ]
+                    },
+                    "sorting": {
+                      "sortBy": {
+                        "field": "",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      "sortOrder": "DESC"
+                    },
+                    "pagination": {
+                      "page": 1,
+                      "page_size": 50
+                    },
+                    "labelOptions": {
+                      "type": "custom",
+                      "format": "p95"
+                    },
+                    "chart_type": "table"
+                  }
+                ],
+                "config": {
+                  "columnFormatting": [
+                    {
+                      "id": "server",
+                      "columnId": "server",
+                      "cellType": "number",
+                      "colorMode": "conditions",
+                      "conditions": [],
+                      "displayName": "database server"
+                    },
+                    {
+                      "id": "clustered_resource",
+                      "columnId": "clustered_resource",
+                      "cellType": "number",
+                      "colorMode": "conditions",
+                      "conditions": [],
+                      "displayName": "statement",
+                      "width": 600
+                    }
+                  ]
+                }
+              }
+            ],
+            "gridLayout": [
+              {
+                "i": "0",
+                "x": 0,
+                "y": 0,
+                "w": 6,
+                "h": 4
+              },
+              {
+                "i": "1",
+                "x": 6,
+                "y": 0,
+                "w": 6,
+                "h": 4
+              },
+              {
+                "i": "2",
+                "x": 0,
+                "y": 4,
+                "w": 12,
+                "h": 5
+              },
+              {
+                "i": "3",
+                "x": 0,
+                "y": 9,
+                "w": 12,
+                "h": 5
+              }
+            ]
+          }
+        ],
+        "subGridLayout": [
+          {
+            "i": "sg-databases",
+            "x": 0,
+            "y": 12,
+            "w": 12,
+            "h": 15
+          }
+        ]
+      }
+    ]
+  }
+}
