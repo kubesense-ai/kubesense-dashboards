@@ -2,7 +2,7 @@
   "$schema": "../.schema/dashboard.schema.json",
   "meta": {
     "key": "github-overview",
-    "version": 1,
+    "version": 2,
     "requires": {
       "match": "any",
       "conditions": [
@@ -127,20 +127,13 @@
               "function": "row_count"
             },
             "chart_type": "stat",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "workflow_run"
-              ],
-              "status": [
-                "success",
-                "failure",
-                "cancelled"
+              "kql": [
+                "source:github status:(success OR failure OR cancelled) type:workflow_run"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -164,18 +157,13 @@
               "function": "row_count"
             },
             "chart_type": "stat",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "workflow_run"
-              ],
-              "status": [
-                "failure"
+              "kql": [
+                "source:github status:failure type:workflow_run"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -199,18 +187,13 @@
               "function": "row_count"
             },
             "chart_type": "stat",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "deployment_status"
-              ],
-              "status": [
-                "success"
+              "kql": [
+                "source:github status:success type:deployment_status"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -234,15 +217,13 @@
               "function": "row_count"
             },
             "chart_type": "stat",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "pull_request.merged"
+              "kql": [
+                "source:github type:pull_request.merged"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -272,20 +253,13 @@
               "function": "row_count"
             },
             "chart_type": "timeseries",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "workflow_run"
-              ],
-              "status": [
-                "success",
-                "failure",
-                "cancelled"
+              "kql": [
+                "source:github status:(success OR failure OR cancelled) type:workflow_run"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {}
@@ -317,20 +291,13 @@
               ]
             },
             "chart_type": "timeseries",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "workflow_run"
-              ],
-              "status": [
-                "success",
-                "failure",
-                "cancelled"
+              "kql": [
+                "source:github status:(success OR failure OR cancelled) type:workflow_run"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -357,18 +324,13 @@
               "function": "row_count"
             },
             "chart_type": "topList",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "workflow_run"
-              ],
-              "status": [
-                "failure"
+              "kql": [
+                "source:github status:failure type:workflow_run"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {}
@@ -400,19 +362,13 @@
               ]
             },
             "chart_type": "topList",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "workflow_job"
-              ],
-              "status": [
-                "success",
-                "failure"
+              "kql": [
+                "source:github status:(success OR failure) type:workflow_job"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -439,15 +395,13 @@
               "function": "row_count"
             },
             "chart_type": "timeseries",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "deployment_status"
+              "kql": [
+                "source:github type:deployment_status"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {}
@@ -472,16 +426,13 @@
               "function": "row_count"
             },
             "chart_type": "timeseries",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "pull_request.opened",
-                "pull_request.merged"
+              "kql": [
+                "source:github type:(pull_request.opened OR pull_request.merged)"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {}
@@ -506,12 +457,13 @@
               "function": "row_count"
             },
             "chart_type": "topList",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
+              "kql": [
+                "source:github"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {}
@@ -536,15 +488,13 @@
               "function": "row_count"
             },
             "chart_type": "topList",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "source": [
-                "github"
-              ],
-              "type": [
-                "push"
+              "kql": [
+                "source:github type:push"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {}
@@ -589,12 +539,13 @@
               "function": "row_count"
             },
             "chart_type": "list",
-            "filterMode": "ADVANCED_QUERY",
+            "filterMode": "KQL",
             "filters": {
-              "advanced_query": [
-                "source = 'github' AND type IN ('workflow_run', 'deployment_status') AND status IN ('failure', 'error')"
+              "kql": [
+                "type:(workflow_run OR deployment_status) status:(failure OR error) source:github"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {}

@@ -2,7 +2,7 @@
   "$schema": "../.schema/dashboard.schema.json",
   "meta": {
     "key": "synthetics-api-test-performance",
-    "version": 4,
+    "version": 5,
     "requires": {
       "match": "any",
       "conditions": [
@@ -72,30 +72,13 @@
               "function": "row_count"
             },
             "chart_type": "stat",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "$check_type"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:$check_type labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -152,33 +135,13 @@
               "function": "row_count"
             },
             "chart_type": "stat",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "$check_type"
-              ],
-              "status": [
-                "failure"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:$check_type labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor status:failure @run_type:$run_type"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -237,30 +200,13 @@
               "function": "row_count"
             },
             "chart_type": "timeseries",
-            "filterMode": "MFD",
+            "filterMode": "KQL",
             "filters": {
-              "labels.env": [
-                "$env"
-              ],
-              "labels.team": [
-                "$team"
-              ],
-              "labels.service": [
-                "$service"
-              ],
-              "monitor_name": [
-                "$monitor"
-              ],
-              "location": [
-                "$location"
-              ],
-              "check_type": [
-                "$check_type"
-              ],
-              "@_@run_type": [
-                ":$run_type"
+              "kql": [
+                "check_type:$check_type labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
               ]
-            }
+            },
+            "kqlVersion": 1
           }
         ],
         "config": {
@@ -468,30 +414,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "HTTP"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:HTTP labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -615,30 +544,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "SSL"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:SSL labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -762,30 +674,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "TCP"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:TCP labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -909,30 +804,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "WEBSOCKET"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:WEBSOCKET labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1056,30 +934,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "DNS"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:DNS labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1175,30 +1036,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "UDP"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:UDP labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1287,30 +1131,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "PING"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:PING labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1344,30 +1171,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "PING"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:PING labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1401,30 +1211,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "PING"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:PING labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1555,30 +1348,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "GRPC"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:GRPC labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1702,30 +1478,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "MCP"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:MCP labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1821,30 +1580,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "NETWORK_PATH"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:NETWORK_PATH labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1878,30 +1620,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "NETWORK_PATH"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:NETWORK_PATH labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1935,30 +1660,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "NETWORK_PATH"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:NETWORK_PATH labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -1992,30 +1700,13 @@
                   ]
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "monitor_name": [
-                    "$monitor"
-                  ],
-                  "location": [
-                    "$location"
-                  ],
-                  "check_type": [
-                    "NETWORK_PATH"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:NETWORK_PATH labels.env:$env labels.service:$service labels.team:$team location:$location monitor_name:$monitor @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {

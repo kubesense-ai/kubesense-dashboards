@@ -2,7 +2,7 @@
   "$schema": "../.schema/dashboard.schema.json",
   "meta": {
     "key": "synthetics-overview",
-    "version": 2,
+    "version": 3,
     "requires": {
       "match": "any",
       "conditions": [
@@ -690,24 +690,13 @@
                   "function": "row_count"
                 },
                 "chart_type": "pie",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "check_type": [
-                    "$check_type"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:$check_type labels.env:$env labels.service:$service labels.team:$team @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -734,24 +723,13 @@
                   "function": "row_count"
                 },
                 "chart_type": "pie",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "check_type": [
-                    "$check_type"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:$check_type labels.env:$env labels.service:$service labels.team:$team @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -783,24 +761,13 @@
                   "function": "row_count"
                 },
                 "chart_type": "table",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "check_type": [
-                    "$check_type"
-                  ],
-                  "@_@run_type": [
-                    ":$run_type"
+                  "kql": [
+                    "check_type:$check_type labels.env:$env labels.service:$service labels.team:$team @run_type:$run_type"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -850,24 +817,13 @@
                   "function": "row_count"
                 },
                 "chart_type": "timeseries",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "check_type": [
-                    "$check_type"
-                  ],
-                  "@_@run_type": [
-                    ":ci"
+                  "kql": [
+                    "check_type:$check_type labels.env:$env labels.service:$service labels.team:$team @run_type:ci"
                   ]
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {
@@ -894,22 +850,10 @@
                   "function": "row_count"
                 },
                 "chart_type": "topList",
-                "filterMode": "MFD",
+                "filterMode": "KQL",
                 "filters": {
-                  "labels.env": [
-                    "$env"
-                  ],
-                  "labels.team": [
-                    "$team"
-                  ],
-                  "labels.service": [
-                    "$service"
-                  ],
-                  "check_type": [
-                    "$check_type"
-                  ],
-                  "@_@run_type": [
-                    ":ci"
+                  "kql": [
+                    "check_type:$check_type labels.env:$env labels.service:$service labels.team:$team @run_type:ci"
                   ]
                 },
                 "sorting": {
@@ -919,7 +863,8 @@
                     "is_attribute": false
                   },
                   "sortOrder": "DESC"
-                }
+                },
+                "kqlVersion": 1
               }
             ],
             "config": {

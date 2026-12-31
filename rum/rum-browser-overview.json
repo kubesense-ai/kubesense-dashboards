@@ -1,0 +1,4890 @@
+{
+  "$schema": "../.schema/dashboard.schema.json",
+  "meta": {
+    "key": "rum-browser-overview",
+    "version": 1,
+    "requires": {
+      "match": "any",
+      "conditions": [
+        {
+          "rum": "browser"
+        }
+      ]
+    },
+    "tags": [
+      "rum",
+      "browser"
+    ]
+  },
+  "name": "RUM Browser Overview",
+  "description": "How browser users experience your web applications: traffic, Web Vitals, pages, errors, resources and audience.",
+  "preset": {
+    "gridLayout": [],
+    "panels": [],
+    "variables": [
+      {
+        "name": "app",
+        "description": "RUM application id.",
+        "meta": {
+          "variableType": "rum",
+          "fieldMeta": {
+            "field": "application_id",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "rumEventType": "view",
+          "rumApplicationType": "browser",
+          "filterMode": "KQL",
+          "filters": {},
+          "kqlVersion": 1
+        }
+      },
+      {
+        "name": "env",
+        "description": "",
+        "meta": {
+          "variableType": "rum",
+          "fieldMeta": {
+            "field": "env",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "rumEventType": "view",
+          "rumApplicationType": "browser",
+          "filterMode": "KQL",
+          "filters": {
+            "kql": [
+              "application_id:$app"
+            ]
+          },
+          "kqlVersion": 1
+        }
+      },
+      {
+        "name": "version",
+        "description": "",
+        "meta": {
+          "variableType": "rum",
+          "fieldMeta": {
+            "field": "version",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "rumEventType": "view",
+          "rumApplicationType": "browser",
+          "filterMode": "KQL",
+          "filters": {
+            "kql": [
+              "application_id:$app env:$env"
+            ]
+          },
+          "kqlVersion": 1
+        }
+      },
+      {
+        "name": "page",
+        "description": "",
+        "meta": {
+          "variableType": "rum",
+          "fieldMeta": {
+            "field": "view_name",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "rumEventType": "view",
+          "rumApplicationType": "browser",
+          "filterMode": "KQL",
+          "filters": {
+            "kql": [
+              "application_id:$app env:$env version:$version"
+            ]
+          },
+          "kqlVersion": 1
+        }
+      },
+      {
+        "name": "country",
+        "description": "",
+        "meta": {
+          "variableType": "rum",
+          "fieldMeta": {
+            "field": "country",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "rumEventType": "view",
+          "rumApplicationType": "browser",
+          "filterMode": "KQL",
+          "filters": {
+            "kql": [
+              "application_id:$app env:$env version:$version view_name:$page"
+            ]
+          },
+          "kqlVersion": 1
+        }
+      },
+      {
+        "name": "browser",
+        "description": "",
+        "meta": {
+          "variableType": "rum",
+          "fieldMeta": {
+            "field": "browser_name",
+            "type": "string",
+            "is_attribute": false
+          },
+          "selectType": "multiple",
+          "value": [],
+          "rumEventType": "view",
+          "rumApplicationType": "browser",
+          "filterMode": "KQL",
+          "filters": {
+            "kql": [
+              "application_id:$app env:$env version:$version view_name:$page"
+            ]
+          },
+          "kqlVersion": 1
+        }
+      }
+    ],
+    "subGrids": [],
+    "subGridLayout": [],
+    "eventOverlays": [
+      {
+        "name": "Deployments",
+        "color": "purple",
+        "filterMode": "KQL",
+        "filters": {
+          "kql": [
+            "type:deployment"
+          ]
+        },
+        "kqlVersion": 1
+      }
+    ],
+    "tabs": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "panels": [
+          {
+            "name": "Sessions",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Users",
+            "description": "Users your application identifies to the RUM SDK. Visitors without an id count as one user.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "user_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Page views",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Errors",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "error_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Views with errors",
+            "description": "Share of page views with at least one error.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "$$app $$env $$version $$page $$country $$browser error_count>0"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Views with errors"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage",
+              "thresholds": [
+                {
+                  "threshold": 10,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 5,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Loading time (p75)",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "loading_time",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Page views and sessions",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Page views"
+                },
+                "chart_type": "timeseries",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Sessions"
+                },
+                "chart_type": "timeseries",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Loading time",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p50",
+                  "fields": [
+                    {
+                      "field": "loading_time",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p50"
+                },
+                "chart_type": "timeseries",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "loading_time",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p75"
+                },
+                "chart_type": "timeseries",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "C",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p95",
+                  "fields": [
+                    {
+                      "field": "loading_time",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p95"
+                },
+                "chart_type": "timeseries",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "tooltipMode": "all"
+            }
+          },
+          {
+            "name": "Errors by source",
+            "description": "",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "error_source",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "error_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{error_source}}"
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "Most viewed pages",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "topList",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "1",
+            "x": 2,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "2",
+            "x": 4,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "3",
+            "x": 6,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "4",
+            "x": 8,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "5",
+            "x": 10,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          {
+            "i": "6",
+            "x": 0,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "7",
+            "x": 6,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "8",
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "9",
+            "x": 6,
+            "y": 6,
+            "w": 6,
+            "h": 4
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      },
+      {
+        "id": "web-vitals",
+        "title": "Web Vitals",
+        "panels": [
+          {
+            "name": "LCP (p75)",
+            "description": "Largest Contentful Paint. Good up to 2500 ms, poor above 4000 ms.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "lcp",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "thresholds": [
+                {
+                  "threshold": 4000000000,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 2500000000,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "INP (p75)",
+            "description": "Interaction to Next Paint. Good up to 200 ms, poor above 500 ms.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "inp",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "thresholds": [
+                {
+                  "threshold": 500000000,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 200000000,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "CLS (p75)",
+            "description": "Cumulative Layout Shift. Good up to 0.1, poor above 0.25.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "cls",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "thresholds": [
+                {
+                  "threshold": 0.25,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 0.1,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "FCP (p75)",
+            "description": "First Contentful Paint. Good up to 1800 ms, poor above 3000 ms.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "fcp",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "thresholds": [
+                {
+                  "threshold": 3000000000,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 1800000000,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "TTFB (p75)",
+            "description": "Time to First Byte. Good up to 800 ms, poor above 1800 ms.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "first_byte",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "thresholds": [
+                {
+                  "threshold": 1800000000,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 800000000,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "LCP over time (p75)",
+            "description": "Lines mark the good and poor limits.",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "lcp",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p75"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#5b8ff9"
+                  }
+                },
+                "chart_type": "timeseries",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "thresholdDisplayMode": "lines_dashed",
+              "thresholds": [
+                {
+                  "threshold": 4000000000,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": true,
+                  "label": "Poor limit"
+                },
+                {
+                  "threshold": 2500000000,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": true,
+                  "label": "Good limit"
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ]
+            }
+          },
+          {
+            "name": "INP over time (p75)",
+            "description": "Lines mark the good and poor limits.",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "inp",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p75"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#5b8ff9"
+                  }
+                },
+                "chart_type": "timeseries",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "thresholdDisplayMode": "lines_dashed",
+              "thresholds": [
+                {
+                  "threshold": 500000000,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": true,
+                  "label": "Poor limit"
+                },
+                {
+                  "threshold": 200000000,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": true,
+                  "label": "Good limit"
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ]
+            }
+          },
+          {
+            "name": "CLS over time (p75)",
+            "description": "Lines mark the good and poor limits.",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "cls",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p75"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#5b8ff9"
+                  }
+                },
+                "chart_type": "timeseries",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "thresholdDisplayMode": "lines_dashed",
+              "thresholds": [
+                {
+                  "threshold": 0.25,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": true,
+                  "label": "Poor limit"
+                },
+                {
+                  "threshold": 0.1,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": true,
+                  "label": "Good limit"
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "LCP ratings",
+            "description": "Page views by LCP rating.",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "lcp_ms<=2500 $$app $$env $$version $$page $$country $$browser lcp_ms>0"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Good"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#56a64b"
+                  }
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "lcp_ms<=4000 $$app $$env $$version $$page $$country $$browser lcp_ms>2500"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Needs improvement"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#ef843c"
+                  }
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "C",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "$$app $$env $$version $$page $$country $$browser lcp_ms>4000"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Poor"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#e24d42"
+                  }
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "INP ratings",
+            "description": "Page views by INP rating.",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "inp_ms<=200 $$app $$env $$version $$page $$country $$browser inp_ms>0"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Good"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#56a64b"
+                  }
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "inp_ms<=500 $$app $$env $$version $$page $$country $$browser inp_ms>200"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Needs improvement"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#ef843c"
+                  }
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "C",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "$$app $$env $$version $$page $$country $$browser inp_ms>500"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Poor"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#e24d42"
+                  }
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "CLS ratings",
+            "description": "Page views by CLS rating. Browsers that do not measure CLS report 0, which counts as good.",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "cls<=0.1 $$app $$env $$version $$page $$country $$browser cls>=0"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Good"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#56a64b"
+                  }
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "cls<=0.25 $$app $$env $$version $$page $$country $$browser cls>0.1"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Needs improvement"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#ef843c"
+                  }
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "C",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "$$app $$env $$version $$page $$country $$browser cls>0.25"
+                  ]
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Poor"
+                },
+                "fieldConfig": {
+                  "color": {
+                    "type": "single",
+                    "color": "#e24d42"
+                  }
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "Web Vitals by page (p75)",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Views"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "lcp",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "LCP"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "C",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "inp",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "INP"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "D",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "cls",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "CLS"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "E",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "fcp",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "FCP"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "F",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "first_byte",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "TTFB"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "view_name",
+                  "columnId": "view_name",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "page",
+                  "width": 360
+                },
+                {
+                  "id": "lcp",
+                  "columnId": "lcp",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [
+                    {
+                      "operator": ">",
+                      "value": 2500000000,
+                      "style": "light-yellow-background"
+                    },
+                    {
+                      "operator": ">",
+                      "value": 4000000000,
+                      "style": "light-red-background"
+                    }
+                  ]
+                },
+                {
+                  "id": "inp",
+                  "columnId": "inp",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [
+                    {
+                      "operator": ">",
+                      "value": 200000000,
+                      "style": "light-yellow-background"
+                    },
+                    {
+                      "operator": ">",
+                      "value": 500000000,
+                      "style": "light-red-background"
+                    }
+                  ]
+                },
+                {
+                  "id": "cls",
+                  "columnId": "cls",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [
+                    {
+                      "operator": ">",
+                      "value": 0.1,
+                      "style": "light-yellow-background"
+                    },
+                    {
+                      "operator": ">",
+                      "value": 0.25,
+                      "style": "light-red-background"
+                    }
+                  ]
+                },
+                {
+                  "id": "fcp",
+                  "columnId": "fcp",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [
+                    {
+                      "operator": ">",
+                      "value": 1800000000,
+                      "style": "light-yellow-background"
+                    },
+                    {
+                      "operator": ">",
+                      "value": 3000000000,
+                      "style": "light-red-background"
+                    }
+                  ]
+                },
+                {
+                  "id": "ttfb",
+                  "columnId": "ttfb",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [
+                    {
+                      "operator": ">",
+                      "value": 800000000,
+                      "style": "light-yellow-background"
+                    },
+                    {
+                      "operator": ">",
+                      "value": 1800000000,
+                      "style": "light-red-background"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "1",
+            "x": 4,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "2",
+            "x": 8,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "3",
+            "x": 0,
+            "y": 2,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "i": "4",
+            "x": 6,
+            "y": 2,
+            "w": 6,
+            "h": 2
+          },
+          {
+            "i": "5",
+            "x": 0,
+            "y": 4,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "i": "6",
+            "x": 4,
+            "y": 4,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "i": "7",
+            "x": 8,
+            "y": 4,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "i": "8",
+            "x": 0,
+            "y": 8,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "i": "9",
+            "x": 4,
+            "y": 8,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "i": "10",
+            "x": 8,
+            "y": 8,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "i": "11",
+            "x": 0,
+            "y": 12,
+            "w": 12,
+            "h": 6
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      },
+      {
+        "id": "pages",
+        "title": "Pages",
+        "panels": [
+          {
+            "name": "Pages",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Views"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Sessions"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "C",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "loading_time",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Loading time p75"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "D",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "avg",
+                  "fields": [
+                    {
+                      "field": "view_time_spent",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Average time on page"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "E",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "error_count",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Errors"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "view_name",
+                  "columnId": "view_name",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "page",
+                  "width": 360
+                },
+                {
+                  "id": "average-time-on-page",
+                  "columnId": "average-time-on-page",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 180
+                }
+              ]
+            }
+          },
+          {
+            "name": "Views by page",
+            "description": "The 10 most viewed pages.",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{view_name}}"
+                },
+                "chart_type": "timeseries",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Slowest pages (p75 loading time)",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "loading_time",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "topList",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {}
+          },
+          {
+            "name": "Views by loading type",
+            "description": "First page loads and in-app route changes.",
+            "panelType": "pie",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "loading_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "pie",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Long tasks by page",
+            "description": "Work that blocked the browser's main thread for more than 50 ms.",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "long_task",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "topList",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 12,
+            "h": 7
+          },
+          {
+            "i": "1",
+            "x": 0,
+            "y": 7,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "2",
+            "x": 6,
+            "y": 7,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "3",
+            "x": 0,
+            "y": 11,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "4",
+            "x": 6,
+            "y": 11,
+            "w": 6,
+            "h": 4
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      },
+      {
+        "id": "errors",
+        "title": "Errors",
+        "panels": [
+          {
+            "name": "Errors",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "error_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Sessions with errors",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Views with errors",
+            "description": "Share of page views with at least one error.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "$$app $$env $$version $$page $$country $$browser error_count>0"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Views with errors"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage",
+              "thresholds": [
+                {
+                  "threshold": 10,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 5,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Errors by type",
+            "description": "",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "error_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "error_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{error_type}}"
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "Errors by page",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "error_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "topList",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Top errors",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "error_type",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "error_message",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "error_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Errors"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "error_type",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "error_message",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 50
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Sessions"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "error_type",
+                  "columnId": "error_type",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "type"
+                },
+                {
+                  "id": "error_message",
+                  "columnId": "error_message",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "message",
+                  "width": 800
+                }
+              ]
+            }
+          },
+          {
+            "name": "Errors by version",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "version",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "error_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "topList",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Errors by browser",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "browser_name",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "browser_version",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "error_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{browser_name}} / {{browser_version}}"
+                },
+                "chart_type": "topList",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Latest errors",
+            "description": "",
+            "panelType": "list",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "error",
+                "rumApplicationType": "browser",
+                "columnFields": [
+                  {
+                    "field": "start_timestamp",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "error_type",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "error_message",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "error_source",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "view_name",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "version",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "browser_name",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "session_id",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "start_timestamp",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "chart_type": "list",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {}
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "1",
+            "x": 4,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "2",
+            "x": 8,
+            "y": 0,
+            "w": 4,
+            "h": 2
+          },
+          {
+            "i": "3",
+            "x": 0,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "4",
+            "x": 6,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "5",
+            "x": 0,
+            "y": 6,
+            "w": 12,
+            "h": 6
+          },
+          {
+            "i": "6",
+            "x": 0,
+            "y": 12,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "7",
+            "x": 6,
+            "y": 12,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "8",
+            "x": 0,
+            "y": 16,
+            "w": 12,
+            "h": 6
+          }
+        ],
+        "subGrids": [
+          {
+            "id": "frustration",
+            "title": "Frustrated clicks",
+            "collapsed": false,
+            "panels": [
+              {
+                "name": "Frustrated clicks over time",
+                "description": "Rage clicks, clicks that did nothing and clicks that caused an error.",
+                "panelType": "bar",
+                "queries": [
+                  {
+                    "selectedMode": "rum",
+                    "label": "A",
+                    "rumEventType": "action",
+                    "rumApplicationType": "browser",
+                    "columnFields": [],
+                    "groupBy": [
+                      {
+                        "field": "frustration_type",
+                        "type": "string",
+                        "is_attribute": false
+                      }
+                    ],
+                    "aggregation": {
+                      "function": "row_count"
+                    },
+                    "filterMode": "KQL",
+                    "filters": {
+                      "kql": [
+                        "application_id:$app browser_name:$browser country:$country env:$env frustration_type:(rage_click OR dead_click OR error_click) version:$version view_name:$page"
+                      ]
+                    },
+                    "sorting": {
+                      "sortBy": {
+                        "field": "",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      "sortOrder": "DESC"
+                    },
+                    "pagination": {
+                      "page": 1,
+                      "page_size": 10
+                    },
+                    "labelOptions": {
+                      "type": "custom",
+                      "format": "{{frustration_type}}"
+                    },
+                    "chart_type": "bar",
+                    "kqlVersion": 1
+                  }
+                ],
+                "config": {
+                  "yAxisLabelFormatter": "number",
+                  "stackSeries": true
+                }
+              },
+              {
+                "name": "Most frustrating elements",
+                "description": "",
+                "panelType": "table",
+                "queries": [
+                  {
+                    "selectedMode": "rum",
+                    "label": "A",
+                    "rumEventType": "action",
+                    "rumApplicationType": "browser",
+                    "columnFields": [],
+                    "groupBy": [
+                      {
+                        "field": "view_name",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "action_name",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      {
+                        "field": "frustration_type",
+                        "type": "string",
+                        "is_attribute": false
+                      }
+                    ],
+                    "aggregation": {
+                      "function": "row_count"
+                    },
+                    "filterMode": "KQL",
+                    "filters": {
+                      "kql": [
+                        "application_id:$app browser_name:$browser country:$country env:$env frustration_type:(rage_click OR dead_click OR error_click) version:$version view_name:$page"
+                      ]
+                    },
+                    "sorting": {
+                      "sortBy": {
+                        "field": "",
+                        "type": "string",
+                        "is_attribute": false
+                      },
+                      "sortOrder": "DESC"
+                    },
+                    "pagination": {
+                      "page": 1,
+                      "page_size": 50
+                    },
+                    "labelOptions": {
+                      "type": "custom",
+                      "format": "Clicks"
+                    },
+                    "fieldConfig": {
+                      "unit": "number"
+                    },
+                    "chart_type": "table",
+                    "kqlVersion": 1
+                  }
+                ],
+                "config": {
+                  "columnFormatting": [
+                    {
+                      "id": "view_name",
+                      "columnId": "view_name",
+                      "cellType": "number",
+                      "colorMode": "conditions",
+                      "conditions": [],
+                      "displayName": "page"
+                    },
+                    {
+                      "id": "action_name",
+                      "columnId": "action_name",
+                      "cellType": "number",
+                      "colorMode": "conditions",
+                      "conditions": [],
+                      "displayName": "element",
+                      "width": 220
+                    },
+                    {
+                      "id": "frustration_type",
+                      "columnId": "frustration_type",
+                      "cellType": "number",
+                      "colorMode": "conditions",
+                      "conditions": [],
+                      "displayName": "type",
+                      "width": 110
+                    }
+                  ]
+                }
+              }
+            ],
+            "gridLayout": [
+              {
+                "i": "0",
+                "x": 0,
+                "y": 0,
+                "w": 6,
+                "h": 4
+              },
+              {
+                "i": "1",
+                "x": 6,
+                "y": 0,
+                "w": 6,
+                "h": 4
+              }
+            ]
+          }
+        ],
+        "subGridLayout": [
+          {
+            "i": "sg-frustration",
+            "x": 0,
+            "y": 22,
+            "w": 12,
+            "h": 5
+          }
+        ]
+      },
+      {
+        "id": "resources",
+        "title": "Resources",
+        "panels": [
+          {
+            "name": "API requests",
+            "description": "Fetch and XHR requests the browser made.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env resource_type:(fetch OR xhr) version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Failed API requests",
+            "description": "Share of fetch and XHR requests answered with status 400 or above.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env resource_type:(fetch OR xhr) version:$version view_name:$page"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "status_code>=400 $$app $$env $$version $$page $$country $$browser resource_type:(fetch OR xhr)"
+                  ]
+                },
+                "visible": false,
+                "chart_type": "stat",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Failed"
+                }
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "percentage",
+              "thresholds": [
+                {
+                  "threshold": 5,
+                  "color": "#e24d42",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": 1,
+                  "color": "#ef843c",
+                  "isDefault": false,
+                  "isLabelShown": false,
+                  "label": ""
+                },
+                {
+                  "threshold": "-Infinity",
+                  "color": "#56a64b",
+                  "isDefault": true,
+                  "isLabelShown": false,
+                  "label": ""
+                }
+              ],
+              "colorScheme": {
+                "type": "thresholds",
+                "seriesReducer": "last"
+              },
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "API duration (p75)",
+            "description": "",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env resource_type:(fetch OR xhr) version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Transferred",
+            "description": "Bytes of all resources sent over the network. Cached and cross-origin resources report 0.",
+            "panelType": "stat",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "transfer_size",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "chart_type": "stat",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "bytes",
+              "valueOptions": {
+                "show": "calculate"
+              }
+            }
+          },
+          {
+            "name": "Resources by type",
+            "description": "",
+            "panelType": "bar",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "resource_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 15
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{resource_type}}"
+                },
+                "chart_type": "bar",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number",
+              "stackSeries": true
+            }
+          },
+          {
+            "name": "Duration by type (p75)",
+            "description": "",
+            "panelType": "timeSeries",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "resource_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 15
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "{{resource_type}}"
+                },
+                "chart_type": "timeseries",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {}
+          },
+          {
+            "name": "API endpoints",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "resource_method",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "resource_host",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env resource_type:(fetch OR xhr) version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Requests"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "resource_method",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "resource_host",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "status_code>=400 $$app $$env $$version $$page $$country $$browser resource_type:(fetch OR xhr)"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "visible": false,
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "formula",
+                "label": "C",
+                "expression": "B+A*0",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Failed"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                }
+              },
+              {
+                "selectedMode": "formula",
+                "label": "D",
+                "expression": "B*100/A",
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Failure rate"
+                },
+                "fieldConfig": {
+                  "unit": "percentage"
+                }
+              },
+              {
+                "selectedMode": "rum",
+                "label": "E",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "resource_method",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "resource_host",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "clustered_resource",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env resource_type:(fetch OR xhr) version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 500
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "p75"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "failure-rate",
+                  "columnId": "failure-rate",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [
+                    {
+                      "operator": ">",
+                      "value": 1,
+                      "style": "light-yellow-background"
+                    },
+                    {
+                      "operator": ">",
+                      "value": 5,
+                      "style": "light-red-background"
+                    }
+                  ]
+                },
+                {
+                  "id": "resource_method",
+                  "columnId": "resource_method",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "method",
+                  "width": 90
+                },
+                {
+                  "id": "resource_host",
+                  "columnId": "resource_host",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "host",
+                  "width": 220
+                },
+                {
+                  "id": "clustered_resource",
+                  "columnId": "clustered_resource",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 360
+                }
+              ]
+            }
+          },
+          {
+            "name": "Requests by host",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "resource_host",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "row_count"
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "topList",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Slowest hosts (p75)",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "resource",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "resource_host",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "duration",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "topList",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {}
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "i": "1",
+            "x": 3,
+            "y": 0,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "i": "2",
+            "x": 6,
+            "y": 0,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "i": "3",
+            "x": 9,
+            "y": 0,
+            "w": 3,
+            "h": 2
+          },
+          {
+            "i": "4",
+            "x": 0,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "5",
+            "x": 6,
+            "y": 2,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "6",
+            "x": 0,
+            "y": 6,
+            "w": 12,
+            "h": 6
+          },
+          {
+            "i": "7",
+            "x": 0,
+            "y": 12,
+            "w": 6,
+            "h": 4
+          },
+          {
+            "i": "8",
+            "x": 6,
+            "y": 12,
+            "w": 6,
+            "h": 4
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      },
+      {
+        "id": "audience",
+        "title": "Audience",
+        "panels": [
+          {
+            "name": "Sessions by country",
+            "description": "",
+            "panelType": "treemap",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "country",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 30
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Sessions"
+                },
+                "chart_type": "topList",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Sessions by browser",
+            "description": "",
+            "panelType": "pie",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "browser_name",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "pie",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Sessions by operating system",
+            "description": "",
+            "panelType": "topList",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "os",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "topList",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Sessions by device type",
+            "description": "",
+            "panelType": "pie",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "device_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "pie",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Sessions by connection",
+            "description": "",
+            "panelType": "pie",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "network_effective_type",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 10
+                },
+                "chart_type": "pie",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "yAxisLabelFormatter": "number"
+            }
+          },
+          {
+            "name": "Browsers and versions",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "browser_name",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "browser_version",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 200
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Sessions"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "browser_name",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "browser_version",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "loading_time",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 200
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Loading time p75"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "browser_name",
+                  "columnId": "browser_name",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "browser"
+                },
+                {
+                  "id": "browser_version",
+                  "columnId": "browser_version",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "version"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Application versions",
+            "description": "",
+            "panelType": "table",
+            "queries": [
+              {
+                "selectedMode": "rum",
+                "label": "A",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "application_id",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "version",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "unique_count",
+                  "fields": [
+                    {
+                      "field": "session_id",
+                      "type": "string",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 200
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Sessions"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "B",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "application_id",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "version",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "p75",
+                  "fields": [
+                    {
+                      "field": "loading_time",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 200
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Loading time p75"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              },
+              {
+                "selectedMode": "rum",
+                "label": "C",
+                "rumEventType": "view",
+                "rumApplicationType": "browser",
+                "columnFields": [],
+                "groupBy": [
+                  {
+                    "field": "application_id",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  {
+                    "field": "version",
+                    "type": "string",
+                    "is_attribute": false
+                  }
+                ],
+                "aggregation": {
+                  "function": "sum",
+                  "fields": [
+                    {
+                      "field": "error_count",
+                      "type": "float",
+                      "is_attribute": false
+                    }
+                  ]
+                },
+                "filterMode": "KQL",
+                "filters": {
+                  "kql": [
+                    "application_id:$app browser_name:$browser country:$country env:$env version:$version view_name:$page"
+                  ]
+                },
+                "sorting": {
+                  "sortBy": {
+                    "field": "",
+                    "type": "string",
+                    "is_attribute": false
+                  },
+                  "sortOrder": "DESC"
+                },
+                "pagination": {
+                  "page": 1,
+                  "page_size": 200
+                },
+                "labelOptions": {
+                  "type": "custom",
+                  "format": "Errors"
+                },
+                "fieldConfig": {
+                  "unit": "number"
+                },
+                "chart_type": "table",
+                "kqlVersion": 1
+              }
+            ],
+            "config": {
+              "columnFormatting": [
+                {
+                  "id": "application_id",
+                  "columnId": "application_id",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "displayName": "application",
+                  "width": 270
+                },
+                {
+                  "id": "version",
+                  "columnId": "version",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 90
+                },
+                {
+                  "id": "sessions",
+                  "columnId": "sessions",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 90
+                },
+                {
+                  "id": "errors",
+                  "columnId": "errors",
+                  "cellType": "number",
+                  "colorMode": "conditions",
+                  "conditions": [],
+                  "width": 80
+                }
+              ]
+            }
+          }
+        ],
+        "gridLayout": [
+          {
+            "i": "0",
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 5
+          },
+          {
+            "i": "1",
+            "x": 8,
+            "y": 0,
+            "w": 4,
+            "h": 5
+          },
+          {
+            "i": "2",
+            "x": 0,
+            "y": 5,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "i": "3",
+            "x": 4,
+            "y": 5,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "i": "4",
+            "x": 8,
+            "y": 5,
+            "w": 4,
+            "h": 4
+          },
+          {
+            "i": "5",
+            "x": 0,
+            "y": 9,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "i": "6",
+            "x": 6,
+            "y": 9,
+            "w": 6,
+            "h": 5
+          }
+        ],
+        "subGrids": [],
+        "subGridLayout": []
+      }
+    ]
+  }
+}

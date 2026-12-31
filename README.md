@@ -36,6 +36,7 @@ The `dev` API reads `dev`, the `test` API reads `test`, and production reads `ma
 
 - `key` is the dashboard's permanent identity. Never change it. Renaming the dashboard or moving the file is fine.
 - `version` starts at 1. Raise it whenever you change the dashboard, otherwise the API keeps the old copy. Reformatting the file, or turning a string `preset` into an object, is not a change and needs no bump.
+- Write every filter in KQL: `"filterMode": "KQL"`, `"filters": { "kql": ["..."] }` and `"kqlVersion": 1`, in panels, variables and event overlays. Three cases cannot use it yet and keep their own form: metrics queries, host maps (kubeapi's preset schema refuses it) and alert panels that use dashboard variables (they are not filled in inside the KQL text). The checks below do not compile KQL, so import the dashboard into a KubeSense with KQL on first: the import does.
 - `requires` is optional. It says when the dashboard is copied into an install and shown:
 
 ```json
