@@ -1,0 +1,580 @@
+{
+  "$schema": "../.schema/dashboard.schema.json",
+  "meta": {
+    "key": "llm-cost",
+    "version": 1,
+    "requires": {
+      "match": "any",
+      "conditions": [
+        {
+          "integration": "llm"
+        }
+      ]
+    },
+    "tags": [
+      "llm",
+      "cost"
+    ]
+  },
+  "name": "LLM Cost",
+  "description": "Cost of an LLM application in US dollars, by model, user and span name, with input against output cost. Includes the model calls of evaluators, as the LLM overview does.",
+  "preset": {
+    "gridLayout": [
+      {
+        "i": "0",
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      },
+      {
+        "i": "1",
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      },
+      {
+        "i": "2",
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 2
+      },
+      {
+        "i": "3",
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "4",
+        "x": 6,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "5",
+        "x": 0,
+        "y": 7,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "6",
+        "x": 6,
+        "y": 7,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "7",
+        "x": 0,
+        "y": 12,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "8",
+        "x": 6,
+        "y": 12,
+        "w": 6,
+        "h": 5
+      }
+    ],
+    "panels": [
+      {
+        "name": "Total cost",
+        "description": "Cost of every span in the selected time range.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "total_cost",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "stat",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "dollars"
+        }
+      },
+      {
+        "name": "Input cost",
+        "description": "Cost of input tokens.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "input_cost",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "stat",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "dollars"
+        }
+      },
+      {
+        "name": "Output cost",
+        "description": "Cost of output tokens.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "output_cost",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "stat",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "dollars"
+        }
+      },
+      {
+        "name": "Cost by model over time",
+        "description": "Cost per interval, by requested model.",
+        "panelType": "timeSeries",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "request_model",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "total_cost",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "dollars",
+          "stackSeries": true,
+          "fillOpacity": 0.3
+        }
+      },
+      {
+        "name": "Input and output cost",
+        "description": "Cost per interval. Spans that report only a total cost are not in this panel. Cache and reasoning costs are separate and are part of the total.",
+        "panelType": "timeSeries",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "input_cost",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "Input"
+            }
+          },
+          {
+            "selectedMode": "llm_spans",
+            "label": "B",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "output_cost",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "Output"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "dollars",
+          "stackSeries": true,
+          "fillOpacity": 0.3
+        }
+      },
+      {
+        "name": "Cost by model",
+        "description": "Cost in the selected time range, by requested model.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "request_model",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "total_cost",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "topList",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "dollars"
+        }
+      },
+      {
+        "name": "Cost by user",
+        "description": "Cost in the selected time range, by user ID.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "user_id",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "total_cost",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "topList",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model user_id:*"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "dollars"
+        }
+      },
+      {
+        "name": "Cost by span name",
+        "description": "Cost in the selected time range, by the name of the span that made the model call.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "span_name",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "total_cost",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "topList",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "dollars"
+        }
+      },
+      {
+        "name": "Cost by environment",
+        "description": "Cost in the selected time range, by environment.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "env",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "total_cost",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "topList",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "dollars"
+        }
+      }
+    ],
+    "variables": [
+      {
+        "name": "application",
+        "description": "LLM application ID. Every application when none is selected.",
+        "meta": {
+          "variableType": "llm",
+          "fieldMeta": {
+            "field": "application_id",
+            "type": "string",
+            "is_attribute": false
+          },
+          "value": [],
+          "selectType": "single",
+          "filters": {},
+          "filterMode": "MFD"
+        }
+      },
+      {
+        "name": "env",
+        "description": "Environment.",
+        "meta": {
+          "variableType": "llm",
+          "fieldMeta": {
+            "field": "env",
+            "type": "string",
+            "is_attribute": false
+          },
+          "value": [],
+          "selectType": "multiple",
+          "filters": {
+            "application_id": [
+              "$application"
+            ]
+          },
+          "filterMode": "MFD"
+        }
+      },
+      {
+        "name": "model",
+        "description": "Requested model. Selecting one leaves out the spans that are not model calls.",
+        "meta": {
+          "variableType": "llm",
+          "fieldMeta": {
+            "field": "request_model",
+            "type": "string",
+            "is_attribute": false
+          },
+          "value": [],
+          "selectType": "multiple",
+          "filters": {
+            "application_id": [
+              "$application"
+            ]
+          },
+          "filterMode": "MFD"
+        }
+      }
+    ],
+    "subGrids": [],
+    "subGridLayout": []
+  }
+}

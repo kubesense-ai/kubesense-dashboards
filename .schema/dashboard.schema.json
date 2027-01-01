@@ -100,8 +100,8 @@
           "additionalProperties": false,
           "properties": {
             "integration": {
-              "enum": ["aws", "gcp", "azure", "confluent", "github", "mongodbatlas", "synthetics"],
-              "description": "Met while an account is connected for that integration. synthetics is met while the install runs the Synthetics gateway."
+              "enum": ["aws", "gcp", "azure", "confluent", "github", "mongodbatlas", "synthetics", "llm"],
+              "description": "Met while an account is connected for that integration. synthetics is met while the install runs the Synthetics gateway. llm is met while an LLM application exists."
             }
           }
         },
