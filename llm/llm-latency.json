@@ -1,0 +1,649 @@
+{
+  "$schema": "../.schema/dashboard.schema.json",
+  "meta": {
+    "key": "llm-latency",
+    "version": 1,
+    "requires": {
+      "match": "any",
+      "conditions": [
+        {
+          "integration": "llm"
+        }
+      ]
+    },
+    "tags": [
+      "llm",
+      "latency"
+    ]
+  },
+  "name": "LLM Latency",
+  "description": "Latency percentiles of model calls and spans, and time to first token, by model. Latency percentiles of whole traces are on the LLM overview.",
+  "preset": {
+    "gridLayout": [
+      {
+        "i": "0",
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "i": "1",
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "i": "2",
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "i": "3",
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "i": "4",
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "5",
+        "x": 6,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "6",
+        "x": 0,
+        "y": 7,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "7",
+        "x": 6,
+        "y": 7,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "8",
+        "x": 0,
+        "y": 12,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "9",
+        "x": 6,
+        "y": 12,
+        "w": 6,
+        "h": 5
+      }
+    ],
+    "panels": [
+      {
+        "name": "Model call p50",
+        "description": "Median duration of a model call.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "p50",
+              "fields": [
+                {
+                  "field": "duration_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "stat",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "milliseconds"
+        }
+      },
+      {
+        "name": "Model call p95",
+        "description": "95th percentile duration of a model call.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "p95",
+              "fields": [
+                {
+                  "field": "duration_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "stat",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "milliseconds"
+        }
+      },
+      {
+        "name": "Model call p99",
+        "description": "99th percentile duration of a model call.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "p99",
+              "fields": [
+                {
+                  "field": "duration_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "stat",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "milliseconds"
+        }
+      },
+      {
+        "name": "Time to first token p95",
+        "description": "Model calls that report a time to first token.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "p95",
+              "fields": [
+                {
+                  "field": "ttft_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "stat",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model ttft_ms>0"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "milliseconds"
+        }
+      },
+      {
+        "name": "Model call latency",
+        "description": "Duration percentiles of model calls, per interval.",
+        "panelType": "timeSeries",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "p50",
+              "fields": [
+                {
+                  "field": "duration_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "p50"
+            }
+          },
+          {
+            "selectedMode": "llm_spans",
+            "label": "B",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "p95",
+              "fields": [
+                {
+                  "field": "duration_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "p95"
+            }
+          },
+          {
+            "selectedMode": "llm_spans",
+            "label": "C",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "p99",
+              "fields": [
+                {
+                  "field": "duration_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "p99"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "milliseconds"
+        }
+      },
+      {
+        "name": "Time to first token",
+        "description": "Percentiles per interval, over the model calls that report it.",
+        "panelType": "timeSeries",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "p50",
+              "fields": [
+                {
+                  "field": "ttft_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model ttft_ms>0"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "p50"
+            }
+          },
+          {
+            "selectedMode": "llm_spans",
+            "label": "B",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "p95",
+              "fields": [
+                {
+                  "field": "ttft_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model ttft_ms>0"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "p95"
+            }
+          },
+          {
+            "selectedMode": "llm_spans",
+            "label": "C",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "p99",
+              "fields": [
+                {
+                  "field": "ttft_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model ttft_ms>0"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "p99"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "milliseconds"
+        }
+      },
+      {
+        "name": "Model call p95 by model",
+        "description": "95th percentile duration per interval, by requested model.",
+        "panelType": "timeSeries",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "request_model",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "p95",
+              "fields": [
+                {
+                  "field": "duration_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "milliseconds"
+        }
+      },
+      {
+        "name": "Time to first token p95 by model",
+        "description": "95th percentile per interval, by requested model, over the model calls that report it.",
+        "panelType": "timeSeries",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "request_model",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "p95",
+              "fields": [
+                {
+                  "field": "ttft_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model ttft_ms>0 request_model:*"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "milliseconds"
+        }
+      },
+      {
+        "name": "Slowest models",
+        "description": "95th percentile duration in the selected time range, by requested model.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "request_model",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "p95",
+              "fields": [
+                {
+                  "field": "duration_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "topList",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "milliseconds"
+        }
+      },
+      {
+        "name": "Slowest spans",
+        "description": "95th percentile duration in the selected time range, by span name.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "span_name",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "p95",
+              "fields": [
+                {
+                  "field": "duration_ms",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "topList",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "milliseconds"
+        }
+      }
+    ],
+    "variables": [
+      {
+        "name": "application",
+        "description": "LLM application ID. Every application when none is selected.",
+        "meta": {
+          "variableType": "llm",
+          "fieldMeta": {
+            "field": "application_id",
+            "type": "string",
+            "is_attribute": false
+          },
+          "value": [],
+          "selectType": "single",
+          "filters": {},
+          "filterMode": "MFD"
+        }
+      },
+      {
+        "name": "env",
+        "description": "Environment.",
+        "meta": {
+          "variableType": "llm",
+          "fieldMeta": {
+            "field": "env",
+            "type": "string",
+            "is_attribute": false
+          },
+          "value": [],
+          "selectType": "multiple",
+          "filters": {
+            "application_id": [
+              "$application"
+            ]
+          },
+          "filterMode": "MFD"
+        }
+      },
+      {
+        "name": "model",
+        "description": "Requested model. Selecting one leaves out the spans that are not model calls.",
+        "meta": {
+          "variableType": "llm",
+          "fieldMeta": {
+            "field": "request_model",
+            "type": "string",
+            "is_attribute": false
+          },
+          "value": [],
+          "selectType": "multiple",
+          "filters": {
+            "application_id": [
+              "$application"
+            ]
+          },
+          "filterMode": "MFD"
+        }
+      }
+    ],
+    "subGrids": [],
+    "subGridLayout": []
+  }
+}

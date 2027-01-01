@@ -1,0 +1,742 @@
+{
+  "$schema": "../.schema/dashboard.schema.json",
+  "meta": {
+    "key": "llm-usage",
+    "version": 1,
+    "requires": {
+      "match": "any",
+      "conditions": [
+        {
+          "integration": "llm"
+        }
+      ]
+    },
+    "tags": [
+      "llm",
+      "usage"
+    ]
+  },
+  "name": "LLM Usage",
+  "description": "Traces, observations and tokens of an LLM application, by model, user and environment. Includes the model calls of evaluators, as the LLM overview does.",
+  "preset": {
+    "gridLayout": [
+      {
+        "i": "0",
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "i": "1",
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "i": "2",
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "i": "3",
+        "x": 9,
+        "y": 0,
+        "w": 3,
+        "h": 2
+      },
+      {
+        "i": "4",
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "5",
+        "x": 6,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "6",
+        "x": 0,
+        "y": 7,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "7",
+        "x": 6,
+        "y": 7,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "8",
+        "x": 0,
+        "y": 12,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "9",
+        "x": 6,
+        "y": 12,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "10",
+        "x": 0,
+        "y": 17,
+        "w": 6,
+        "h": 5
+      },
+      {
+        "i": "11",
+        "x": 6,
+        "y": 17,
+        "w": 6,
+        "h": 5
+      }
+    ],
+    "panels": [
+      {
+        "name": "Traces",
+        "description": "Distinct traces in the selected time range.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "unique_count",
+              "fields": [
+                {
+                  "field": "trace_id",
+                  "type": "string",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "stat",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number"
+        }
+      },
+      {
+        "name": "Observations",
+        "description": "Spans in the selected time range: model calls, tool calls, agent steps and the spans around them.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "row_count"
+            },
+            "chart_type": "stat",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number"
+        }
+      },
+      {
+        "name": "Tokens",
+        "description": "Total tokens in the selected time range.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "total_tokens",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "stat",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number"
+        }
+      },
+      {
+        "name": "Users",
+        "description": "Distinct user IDs. Spans without a user ID are not counted.",
+        "panelType": "stat",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "unique_count",
+              "fields": [
+                {
+                  "field": "user_id",
+                  "type": "string",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "stat",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model user_id:*"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number"
+        }
+      },
+      {
+        "name": "Traces and observations",
+        "description": "Per interval. A trace that spans two intervals is counted in both.",
+        "panelType": "timeSeries",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "unique_count",
+              "fields": [
+                {
+                  "field": "trace_id",
+                  "type": "string",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "Traces"
+            }
+          },
+          {
+            "selectedMode": "llm_spans",
+            "label": "B",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "row_count"
+            },
+            "chart_type": "timeseries",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "Observations"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number"
+        }
+      },
+      {
+        "name": "Input and output tokens",
+        "description": "Tokens per interval.",
+        "panelType": "timeSeries",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "input_tokens",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "Input"
+            }
+          },
+          {
+            "selectedMode": "llm_spans",
+            "label": "B",
+            "columnFields": [],
+            "groupBy": [],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "output_tokens",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            },
+            "labelOptions": {
+              "type": "custom",
+              "format": "Output"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number",
+          "stackSeries": true,
+          "fillOpacity": 0.3
+        }
+      },
+      {
+        "name": "Tokens by model",
+        "description": "Total tokens per interval, by requested model.",
+        "panelType": "timeSeries",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "request_model",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "total_tokens",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "timeseries",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number",
+          "stackSeries": true,
+          "fillOpacity": 0.3
+        }
+      },
+      {
+        "name": "Model calls by model",
+        "description": "Model calls in the selected time range, by requested model.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "request_model",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "row_count"
+            },
+            "chart_type": "topList",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model request_model:*"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number"
+        }
+      },
+      {
+        "name": "Traces by user",
+        "description": "Distinct traces in the selected time range, by user ID.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "user_id",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "unique_count",
+              "fields": [
+                {
+                  "field": "trace_id",
+                  "type": "string",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "topList",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model user_id:*"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number"
+        }
+      },
+      {
+        "name": "Tokens by user",
+        "description": "Total tokens in the selected time range, by user ID.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "user_id",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "total_tokens",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "topList",
+            "filterMode": "KQL",
+            "filters": {
+              "kql": [
+                "application_id:$application env:$env request_model:$model user_id:*"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number"
+        }
+      },
+      {
+        "name": "Traces by environment",
+        "description": "Distinct traces in the selected time range, by environment.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "env",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "unique_count",
+              "fields": [
+                {
+                  "field": "trace_id",
+                  "type": "string",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "topList",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number"
+        }
+      },
+      {
+        "name": "Tokens by environment",
+        "description": "Total tokens in the selected time range, by environment.",
+        "panelType": "topList",
+        "queries": [
+          {
+            "selectedMode": "llm_spans",
+            "label": "A",
+            "columnFields": [],
+            "groupBy": [
+              {
+                "field": "env",
+                "type": "string",
+                "is_attribute": false
+              }
+            ],
+            "aggregation": {
+              "function": "sum",
+              "fields": [
+                {
+                  "field": "total_tokens",
+                  "type": "float",
+                  "is_attribute": false
+                }
+              ]
+            },
+            "chart_type": "topList",
+            "filterMode": "MFD",
+            "filters": {
+              "application_id": [
+                "$application"
+              ],
+              "env": [
+                "$env"
+              ],
+              "request_model": [
+                "$model"
+              ]
+            },
+            "sorting": {
+              "sortBy": {
+                "field": "",
+                "type": "string",
+                "is_attribute": false
+              },
+              "sortOrder": "DESC"
+            }
+          }
+        ],
+        "config": {
+          "yAxisLabelFormatter": "number"
+        }
+      }
+    ],
+    "variables": [
+      {
+        "name": "application",
+        "description": "LLM application ID. Every application when none is selected.",
+        "meta": {
+          "variableType": "llm",
+          "fieldMeta": {
+            "field": "application_id",
+            "type": "string",
+            "is_attribute": false
+          },
+          "value": [],
+          "selectType": "single",
+          "filters": {},
+          "filterMode": "MFD"
+        }
+      },
+      {
+        "name": "env",
+        "description": "Environment.",
+        "meta": {
+          "variableType": "llm",
+          "fieldMeta": {
+            "field": "env",
+            "type": "string",
+            "is_attribute": false
+          },
+          "value": [],
+          "selectType": "multiple",
+          "filters": {
+            "application_id": [
+              "$application"
+            ]
+          },
+          "filterMode": "MFD"
+        }
+      },
+      {
+        "name": "model",
+        "description": "Requested model. Selecting one leaves out the spans that are not model calls.",
+        "meta": {
+          "variableType": "llm",
+          "fieldMeta": {
+            "field": "request_model",
+            "type": "string",
+            "is_attribute": false
+          },
+          "value": [],
+          "selectType": "multiple",
+          "filters": {
+            "application_id": [
+              "$application"
+            ]
+          },
+          "filterMode": "MFD"
+        }
+      }
+    ],
+    "subGrids": [],
+    "subGridLayout": []
+  }
+}
